@@ -1,0 +1,64 @@
+# The Eye of Nox
+
+A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
+
+## Start here
+
+1. Print [`print/nox-rune-a4.pdf`](print/nox-rune-a4.pdf) on **A4 at 100% / actual size**. The square illustration should measure approximately **150 × 150 mm**. Place it flat in good light, without glare. Do not crop it or print a different image.
+2. Scan the separate [`print/launch-qr.png`](print/launch-qr.png), or open <https://acowls.github.io/eye-of-nox/> **directly in Safari on the iPhone**.
+3. Tap **Begin the magic** and allow the camera. Hold the whole illustration in view. A crystal should appear; tap it to reveal the message. The **Read the message** button is an alternative if tapping the crystal is difficult.
+
+The `.mind` file was compiled from the exact image in `assets/nox-rune.png`. The print sheet contains that same image, uncropped. The QR code must be **separate** from the illustration, not drawn on or over it. Replacing the image means recompiling it and printing a new sheet.
+
+### Tracking-first diagnostic
+
+For the first phone test, add `?mode=shape` to the published page URL. This shows a plain stationary purple box instead of the animated crystal and turns off the clue. Check that the box appears and stays over the sheet as you move slowly. Once that works, open the normal URL to test the crystal and clue. Losing sight of the rune should hide the object; point back at it to find it again.
+
+## Publishing on GitHub Pages
+
+The intended repository is `acowls/eye-of-nox` and the Pages URL is <https://acowls.github.io/eye-of-nox/>. A public Pages site exposes all its files, including the clue, to anyone who visits or inspects it. The following steps describe how to publish a copy or set up Pages again:
+
+1. Create a repository on GitHub and upload the contents of this folder, including `index.html`, `styles.css`, `app.js` and the entire `assets` folder, at the **repository root**. The `print` folder is useful to keep with it. A public Pages site exposes all its files, including the clue, to anyone who visits or inspects it.
+2. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select the branch containing the files and the **/(root)** folder, and save. Depending on your GitHub plan, the repository may need to be public.
+3. Wait for the Pages deployment to finish and use the HTTPS link shown in Settings → Pages. A project site normally looks like `https://USERNAME.github.io/REPOSITORY/`; a user site normally looks like `https://USERNAME.github.io/`. Keep the trailing slash. All app assets use relative paths so they work under a repository subpath.
+4. Visit that exact URL on the iPhone and perform the real-camera test. The page needs an internet connection to fetch A-Frame and MindAR from their pinned CDNs. It does not upload camera images to an application server; processing is in the browser.
+
+### Regenerate the separate QR code
+
+The included `print/launch-qr.png` points to the URL above. If the URL changes, regenerate it using the exact working HTTPS URL. For example, with Node.js installed, replace the example address in this command:
+
+```bash
+npx --yes qrcode@1.5.4 -o print/launch-qr.png 'https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/'
+```
+
+Print or display the QR code **separately** from the tracking illustration. Scan it with the iPhone and confirm it opens the page in Safari.
+
+## Testing on the intended iPhone
+
+Record the iPhone model and iOS version. Use Safari over HTTPS, not a `file://` link or an ordinary LAN HTTP URL. Test:
+
+- Camera permission allowed, then denied. If previously denied, open Safari’s website settings and allow Camera before retrying.
+- The `?mode=shape` box, then the normal crystal and its tap/Close interaction.
+- Bright and dim indoor light, glare, flat paper and paper held upright; start with the complete 15 cm square visible and move slowly.
+- Move the target out of view and back. Try portrait/landscape rotation and a page reload.
+- A few minutes of tracking for heat, battery use and stability. If tracking is poor, try better light, less glare and a different distance first.
+
+**Status:** a desktop Chromium test with a simulated camera feed detected the rune, opened the clue on tap, lost tracking and reacquired it. Missing-target, missing-library, denied-camera, repository-subpath and shape-mode checks also passed. The phone, paper and real-world tracking still require hands-on validation. These checks do not prove that every iPhone or lighting condition will work.
+
+There is an [open upstream report](https://github.com/hiukim/mind-ar-js/issues/581) of MindAR 1.2.5 failing to start on an iPhone 16 Pro Max with iOS 27.0 because of a shader error. This is a device-specific report, not a confirmed failure on every iPhone; record the actual model and iOS version when testing.
+
+## Recompile if the artwork changes
+
+1. Use the [MindAR image-target compiler](https://hiukim.github.io/mind-ar-js-doc/tools/compile) with the exact PNG to be printed. Its [instructions](https://hiukim.github.io/mind-ar-js-doc/quick-start/compile) explain how to inspect the distribution of detected features. Aim for a good spread rather than just a high count.
+2. Download the resulting `.mind` file and replace `assets/nox-target.mind`. Keep a copy of the exact source image as `assets/nox-rune.png`.
+3. Recreate the print sheet without cropping, stretching, or overlaying the image. Print a new sheet; test it on the phone. The included original artwork and sheet were created by `scripts/make-art.py` using Pillow. Running it changes/recreates both; always recompile afterwards.
+
+The supplied target was compiled with MindAR 1.2.5. At the 800 × 800 matching scale, the compiler identified 483 features, distributed across all nine regions of a 3 × 3 grid. That is encouraging but is not a substitute for testing the printed target.
+
+## Implementation notes
+
+- [MindAR 1.2.5](https://github.com/hiukim/mind-ar-js) and [A-Frame 1.5.0](https://aframe.io/) are the combination in MindAR’s [installation guide](https://hiukim.github.io/mind-ar-js-doc/installation). They are pinned, rather than silently updating to a newer A-Frame. MindAR’s image tracking works from the camera feed; it does not require iOS WebXR.
+- MindAR starts only after the player taps. It hides its target entity on tracking loss. The app guards against clicks while the target is lost, provides a larger tap area and offers an accessible button. Exit or a reload stops camera tracks.
+- MindAR reports a generic camera failure rather than a reliable permission-denied reason. The error message therefore covers both denied access and an unavailable/in-use camera. Other errors cover insecure origins, unavailable browser APIs, library/target loading, and startup failure.
+- On-screen overlays use safe-area spacing for iPhone. Reduced-motion preferences disable the crystal animation.
+- `plan.md` is the original project brief. More targets and the wider hunt are deliberately out of scope.

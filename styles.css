@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #17101f;
+  color: #f9f1ea;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body { background: #17101f; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #e5c2ff; outline-offset: 4px; }
+#ar-view { position: fixed; inset: 0; z-index: 0; isolation: isolate; background: #110c17; }
+#ar-view a-scene { width: 100%; height: 100%; }
+.welcome { position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh; padding: max(32px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 20%, #493052 0, #28192f 32%, #17101f 75%); }
+.welcome-inner { max-width: 390px; margin: 0 auto; text-align: center; }
+.eyebrow { margin: 0; color: #d0a9bd; font-size: 10px; font-weight: 700; letter-spacing: .2em; line-height: 1.5; }
+.illustration-wrap { position: relative; width: 208px; height: 208px; margin: 38px auto 25px; }
+.illustration-ring { width: 100%; height: 100%; border: 1px solid #b990a6; border-radius: 50%; padding: 7px; box-shadow: 0 0 50px #8d4aa73b; }
+.illustration-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; opacity: .93; }
+.sparkle { position: absolute; color: #d4a9c7; }
+.sparkle-one { top: -15px; right: -15px; font-size: 30px; }
+.sparkle-two { bottom: 5px; left: -21px; font-size: 16px; }
+h1, h2 { font-family: Baskerville, "Palatino Linotype", Georgia, serif; font-weight: 400; }
+h1 { margin: 0; color: #fff7ed; font-size: clamp(42px, 12vw, 58px); letter-spacing: -.035em; line-height: 1.05; }
+h1 i { color: #cba9cb; font-size: .72em; font-weight: 400; }
+.intro { margin: 14px 0 0; font-family: Baskerville, Georgia, serif; font-size: 18px; font-style: italic; color: #d2b6c6; }
+.divider { display: flex; align-items: center; gap: 14px; margin: 28px auto 22px; width: 190px; color: #bb8fa9; }
+.divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: #795e74; }
+.instructions { max-width: 320px; margin: 0 auto 25px; color: #dfd3d7; font-size: 15px; line-height: 1.65; }
+.primary-button { width: 100%; min-height: 56px; border: 1px solid #e9caf0; border-radius: 5px; background: #e8d2dd; color: #2e1d33; font-size: 13px; font-weight: 750; letter-spacing: .08em; }
+.primary-button:active { transform: scale(.99); }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.camera-note { max-width: 300px; margin: 16px auto 0; color: #b9a7b6; font-size: 12px; line-height: 1.5; }
+.help-link { margin: 24px 0 0; color: #a894a7; font-size: 12px; }
+a { color: #ebd6e4; text-underline-offset: 3px; }
+.help-copy { display: none; margin: 18px auto 0; padding: 14px; border: 1px solid #6a5369; color: #e1d0dc; font-size: 13px; line-height: 1.55; }
+.help-copy:target { display: block; }
+.camera-ui { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.camera-header { display: flex; justify-content: space-between; align-items: center; padding: max(18px, env(safe-area-inset-top)) 20px 15px; background: linear-gradient(#1a1124b8, transparent); }
+.camera-brand { color: #fff6f5; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-shadow: 0 1px 6px #000; }
+.camera-brand span { margin-right: 7px; color: #e5b8f2; }
+.exit-button { pointer-events: auto; width: 44px; height: 44px; border: 1px solid #ffffff6b; border-radius: 50%; background: #21172bb5; color: white; font-size: 17px; }
+.viewfinder { position: absolute; top: 50%; left: 50%; width: min(62vw, 275px); aspect-ratio: 1; transform: translate(-50%, -53%); opacity: .75; }
+.viewfinder span { position: absolute; width: 29px; height: 29px; border-color: #f6e8ff; border-style: solid; }
+.viewfinder span:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.viewfinder span:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.viewfinder span:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.viewfinder span:nth-child(4) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.viewfinder b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 24px; font-weight: 400; text-shadow: 0 1px 5px #000; }
+.camera-footer { position: absolute; right: 0; bottom: 0; left: 0; padding: 55px 20px max(24px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #170e20c9); }
+.status-card { display: flex; align-items: center; gap: 14px; max-width: 400px; min-height: 75px; margin: 0 auto; padding: 16px; border: 1px solid #ffffff38; border-radius: 8px; background: #24192be6; box-shadow: 0 5px 24px #0003; }
+.status-icon { display: grid; place-items: center; flex: 0 0 37px; height: 37px; border: 1px solid #b88bc0; border-radius: 50%; color: #e4bbf0; font-size: 21px; }
+.status-card strong { color: #fff8fc; font-size: 14px; }
+.status-card p { margin: 5px 0 0; color: #d7c6d7; font-size: 12px; line-height: 1.4; }
+.read-clue { display: block; pointer-events: auto; min-height: 44px; margin: 10px auto 0; padding: 0 20px; border: 1px solid #ffffff70; border-radius: 5px; background: #2a1c34e8; color: #f8eefa; font-size: 13px; font-weight: 700; }
+.modal-overlay { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 24px; background: #100a19c9; }
+.clue-card, .error-card { width: min(100%, 410px); padding: 34px 27px 26px; border: 1px solid #a984a6; border-radius: 8px; background: #291b31; box-shadow: 0 16px 70px #0008; text-align: center; }
+.clue-ornament { margin-bottom: 16px; color: #e8c2ed; font-size: 29px; }
+.clue-card h2, .error-card h2 { margin: 12px 0; font-size: 31px; }
+.clue-line { color: #c89dbd; }
+.clue-text { margin: 22px 0 28px; color: #f0dfea; font-family: Baskerville, Georgia, serif; font-size: 22px; line-height: 1.5; }
+.error-card p { margin: 15px 0 25px; color: #e5d2dd; font-size: 15px; line-height: 1.6; }
+.no-script { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 30px; background: #17101f; text-align: center; }
+@media (max-height: 700px) { .illustration-wrap { width: 150px; height: 150px; margin: 20px auto 18px; } .divider { margin: 18px auto; } .help-link { margin-top: 15px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
