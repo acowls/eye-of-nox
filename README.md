@@ -4,7 +4,9 @@ A small, static, camera-based WebAR prototype for Isla. The printed rune reveals
 
 ## The Arcane Word
 
-The [D&D-inspired word game](https://acowls.github.io/eye-of-nox/wordle/) is a replayable, five-letter puzzle with six guesses. Its answers are curated fantasy and D&D words. It also has a link from the main page, so the existing main QR gives access to it. The game needs no camera, account or backend; its current game is saved in the browser when local storage is available. Selecting **New word** starts another puzzle.
+The [D&D-inspired word game](https://acowls.github.io/eye-of-nox/wordle/) is a replayable, five-letter puzzle with six guesses. New answers are chosen from the agreed list of 250 fantasy and D&D words; any valid five-letter dictionary word can still be guessed. Guessing a word from the fantasy list triggers a magical flourish, even if it isn't the answer. Reduced-motion preferences keep the text acknowledgement without the animation. Existing games with an older answer can finish; the next game uses the new list.
+
+The game also has a link from the main page, so the existing main QR gives access to it. It needs no camera, account or backend; its current game is saved in the browser when local storage is available. Selecting **New word** starts another puzzle.
 
 The permitted guesses use the five-letter subset of the public-domain [ENABLE word list](https://github.com/brokensandals/wordlists/blob/456e3754f23ff60e6b23873454b403a11b944afc/lists/enable1.txt). The subset is stored in `wordle/allowed-words.txt`, so the game does not depend on an external dictionary service. Rebuild it, if needed, with `python3 scripts/build-word-list.py`. The themed answer list is in `wordle/game-core.mjs`.
 

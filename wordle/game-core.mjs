@@ -1,17 +1,38 @@
-// Answers are deliberately curated and recognisable; guesses can be any word
-// in the separate five-letter dictionary, not just these themed answers.
+// The 250 agreed fantasy words are the answer pool and the flourish list.
+// Guesses can also be any word in the separate five-letter dictionary.
 export const SOLUTIONS = Object.freeze([
-  'SPELL', 'DRUID', 'ROGUE', 'SWORD', 'WITCH', 'MAGIC', 'MIMIC', 'TROLL',
-  'QUEST', 'RAVEN', 'GIANT', 'GHOST', 'CHARM', 'ELDER', 'RUNES', 'THIEF',
-  'SPARK', 'FLAME', 'WANDS', 'STAFF', 'SHARD', 'CURSE', 'FAIRY', 'ANGEL',
-  'ELVES', 'RITES', 'BLESS', 'ARMOR', 'TORCH', 'SCOUT', 'SLIME', 'BEAST',
-  'NYMPH', 'PIXIE', 'GNOME', 'DWARF', 'DRAKE', 'HYDRA', 'FABLE', 'HEXES',
-  'FANGS', 'OGRES', 'VAULT', 'MIGHT', 'MAGES', 'CLOAK', 'TOTEM', 'SMOKE',
-  'TOWER', 'CROWN', 'TITAN', 'HARPY', 'SWAMP', 'STORM', 'FROST', 'CRYPT',
-  'CHANT', 'STEEL', 'BLADE', 'PRISM', 'NIGHT', 'MOONS', 'STARS', 'CHAIN',
-  'STONE', 'JEWEL', 'SKULL', 'FAITH', 'EVOKE', 'GRAVE', 'TOMBS', 'MYTHS',
-  'SPIRE', 'SPEAR', 'ANVIL', 'LEAFY', 'SHINE', 'SNAKE', 'MOUNT', 'HASTE'
+  'DRUID', 'ROGUE', 'WITCH', 'MAGES', 'SAGES', 'BARDS', 'DWARF', 'GNOME', 'ELVES', 'PIXIE',
+  'FAIRY', 'NYMPH', 'THIEF', 'SCOUT', 'GUARD', 'QUEEN', 'KINGS', 'KNAVE', 'NOBLE', 'DEITY',
+  'GIANT', 'OGRES', 'TROLL', 'GHOUL', 'HARPY', 'HYDRA', 'MIMIC', 'DRAKE', 'FIEND', 'DEMON',
+  'DEVIL', 'ANGEL', 'GHOST', 'SLIME', 'BEAST', 'SNAKE', 'RAVEN', 'SIREN', 'TITAN', 'MUMMY',
+  'FAUNS', 'GOLEM', 'COBRA', 'ADDER', 'BOARS', 'HORSE', 'VIPER', 'SATYR', 'EAGLE', 'DRYAD',
+  'SPELL', 'MAGIC', 'CHARM', 'CURSE', 'BLESS', 'HEXES', 'RITES', 'SIGIL', 'RUNES', 'WARDS',
+  'FLAME', 'FROST', 'STORM', 'BLINK', 'HASTE', 'SLEEP', 'LIGHT', 'BLAZE', 'SHAPE', 'SPARK',
+  'SMOKE', 'CHANT', 'EERIE', 'DREAM', 'SHINE', 'GLOOM', 'MISTY', 'GLYPH', 'AURAS', 'FAITH',
+  'WANDS', 'STAFF', 'TOTEM', 'SHARD', 'TONIC', 'FLASK', 'PRISM', 'JEWEL', 'RINGS', 'BOOKS',
+  'SWORD', 'BLADE', 'SPEAR', 'ARROW', 'BOLTS', 'ARMOR', 'CHAIN', 'HELMS', 'CLOAK', 'BOOTS',
+  'BELTS', 'COINS', 'CHEST', 'TORCH', 'LANCE', 'PLATE', 'STEEL', 'TUNIC', 'PICKS', 'ROPES',
+  'KNIFE', 'FLAIL', 'SLING', 'WHIPS', 'DARTS', 'QUILL', 'DRUMS', 'LUTES', 'HARPS', 'POUCH',
+  'CRYPT', 'GRAVE', 'TOMBS', 'VAULT', 'RUINS', 'CAVES', 'LAIRS', 'GROVE', 'WOODS', 'SWAMP',
+  'RIVER', 'OCEAN', 'BEACH', 'CREEK', 'FJORD', 'MOUNT', 'RIDGE', 'PEAKS', 'HILLS', 'VALES',
+  'GLADE', 'MOORS', 'DUNES', 'WELLS', 'PATHS', 'ROADS', 'SHORE', 'FORTS', 'KEEPS', 'REALM',
+  'WORLD', 'DEPTH', 'SPIRE', 'TOWER', 'BRINK', 'ISLES', 'GATES', 'PORTS', 'MINES', 'HAVEN',
+  'QUEST', 'PARTY', 'ENEMY', 'LEVEL', 'ROLLS', 'DODGE', 'STEAL', 'SNEAK', 'FIGHT', 'TRACK',
+  'TRAPS', 'SCORE', 'HEALS', 'ALERT', 'OATHS', 'FABLE', 'TALES', 'OMENS', 'FATES', 'LUCKY',
+  'COVEN', 'MYTHS', 'STORY', 'CHASE', 'TREKS', 'BRAVE', 'VALOR', 'HONOR', 'LOYAL', 'RALLY',
+  'POWER', 'MIGHT', 'GRACE', 'VIGOR', 'GLORY', 'SWIFT', 'WISER', 'CRAFT', 'NERVE', 'HEART',
+  'BLOOD', 'BONES', 'SKULL', 'FANGS', 'TEETH', 'CLAWS', 'SCALE', 'VENOM', 'TOXIN', 'SCARS',
+  'MOONS', 'STARS', 'NIGHT', 'STONE', 'EARTH', 'WATER', 'WINDS', 'CLOUD', 'ROOTS', 'THORN',
+  'EMBER', 'ASHES', 'SOLAR', 'LUNAR', 'MISTS', 'SHADE', 'DUSKY', 'DAWNS', 'COMET', 'SKIES',
+  'SPORE', 'HERBS', 'PETAL', 'IVORY', 'LOTUS', 'VINES', 'TREES', 'OAKEN', 'BRIAR', 'FERNS',
+  'RUNIC', 'ANVIL', 'FORGE', 'METAL', 'BRASS', 'PEARL', 'OPALS', 'AGATE', 'TOPAZ', 'AMBER'
 ]);
+
+const fantasyWords = new Set(SOLUTIONS);
+
+export function isFantasyWord(word) {
+  return fantasyWords.has(word);
+}
 
 /** Score exact matches first, then spend the remaining letters left-to-right. */
 export function scoreGuess(answer, guess) {

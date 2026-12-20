@@ -1,6 +1,9 @@
-import { SOLUTIONS, chooseWord, scoreGuess } from './game-core.mjs';
+import { SOLUTIONS, chooseWord, isFantasyWord, scoreGuess } from './game-core.mjs?v=2';
 
 const STORAGE_KEY = 'eye-of-nox-arcane-word-v1';
+// Keep existing saved games playable, but never choose these old answers for
+// a new game now that the answer pool is the agreed 250 words.
+const legacyAnswers = new Set(['ELDER', 'CROWN', 'EVOKE', 'LEAFY']);
 const board = document.querySelector('#board');
 const keyboard = document.querySelector('#keyboard');
 const status = document.querySelector('#status');
@@ -12,6 +15,7 @@ const priority = { absent: 1, present: 2, correct: 3 };
 const description = { absent: 'no match left', present: 'in the word, another place', correct: 'correct place' };
 let allowedWords;
 let game;
+let activeFlourish;
 
 function buildBoard() {
   for (let row = 0; row < 6; row += 1) {
@@ -73,7 +77,7 @@ function saveGame() {
 function restoreGame() {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!value || !SOLUTIONS.includes(value.answer) || !Array.isArray(value.guesses) || value.guesses.length > 6 ||
+    if (!value || (!isFantasyWord(value.answer) && !legacyAnswers.has(value.answer)) || !Array.isArray(value.guesses) || value.guesses.length > 6 ||
         typeof value.draft !== 'string' || !/^[A-Z]{0,5}$/.test(value.draft) ||
         value.guesses.some((word) => typeof word !== 'string' || !/^[A-Z]{5}$/.test(word) || !allowedWords.has(word))) return null;
     const winningIndex = value.guesses.indexOf(value.answer);
@@ -95,6 +99,41 @@ function normalStatus() {
   if (game.guesses.length === 6) return `The word was ${game.answer}. Try another spell!`;
   if (game.guesses.length) return `${game.guesses.length} of 6 guesses used. Keep going!`;
   return 'All answers are fantasy or D&D words.';
+}
+
+function clearFlourish() {
+  if (!activeFlourish) return;
+  clearTimeout(activeFlourish.timer);
+  activeFlourish.element.remove();
+  activeFlourish.row.classList.remove('is-fantasy');
+  activeFlourish = null;
+}
+
+function celebrateFantasy(rowIndex) {
+  clearFlourish();
+  // The text announcement still appears when the player prefers less motion.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const row = cells[rowIndex][0].parentElement;
+  const effect = document.createElement('span');
+  effect.className = 'magic-flourish';
+  effect.setAttribute('aria-hidden', 'true');
+  const sparks = [
+    [-132, -35, 0, '✦'], [-98, 36, 60, '✧'], [-63, -55, 100, '✦'],
+    [-20, 40, 0, '✧'], [34, -48, 80, '✦'], [78, 40, 120, '✧'],
+    [116, -38, 40, '✦'], [136, 25, 140, '✧']
+  ];
+  for (const [x, y, delay, glyph] of sparks) {
+    const spark = document.createElement('span');
+    spark.className = 'magic-spark';
+    spark.textContent = glyph;
+    spark.style.setProperty('--drift-x', `${x}px`);
+    spark.style.setProperty('--drift-y', `${y}px`);
+    spark.style.setProperty('--delay', `${delay}ms`);
+    effect.appendChild(spark);
+  }
+  row.appendChild(effect);
+  row.classList.add('is-fantasy');
+  activeFlourish = { row, element: effect, timer: window.setTimeout(clearFlourish, 1800) };
 }
 
 function render() {
@@ -126,6 +165,7 @@ function render() {
 
 function pressKey(key) {
   if (!game || isFinished()) return;
+  let fantasyGuess = false;
   if (key === 'BACKSPACE') {
     game.draft = game.draft.slice(0, -1);
   } else if (key === 'ENTER') {
@@ -137,6 +177,8 @@ function pressKey(key) {
       showStatus('That word isn’t in the spellbook. Try another.', true);
       return;
     }
+    fantasyGuess = isFantasyWord(game.draft);
+    clearFlourish();
     game.guesses.push(game.draft);
     game.draft = '';
   } else if (/^[A-Z]$/.test(key) && game.draft.length < 5) {
@@ -145,13 +187,15 @@ function pressKey(key) {
     return;
   }
   render();
-  showStatus(normalStatus());
+  showStatus(normalStatus() + (fantasyGuess ? ' ✦ Fantasy word!' : ''));
   saveGame();
+  if (fantasyGuess) celebrateFantasy(game.guesses.length - 1);
 }
 
 function newGame() {
   if (!game) return;
   if (!isFinished() && (game.guesses.length || game.draft) && !window.confirm('Start a new word? Your current guesses will be cleared.')) return;
+  clearFlourish();
   game = { answer: chooseWord(game.answer), guesses: [], draft: '' };
   render();
   showStatus(normalStatus());
