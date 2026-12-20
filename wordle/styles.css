@@ -40,7 +40,8 @@ h1 i { color: #d8b6d5; font-weight: 400; }
 .tile.filled { border-color: #bea4b9; background: #3a293e; }
 .tile.correct, .key.correct { border-color: #8dc4a5; background: #386d5d; color: #fff; }
 .tile.present, .key.present { border-color: #ddbb79; background: #91703e; color: #fffaf0; }
-.tile.absent, .key.absent { border-color: #675967; background: #413742; color: #ded3dd; }
+.tile.absent { border-color: #675967; background: #413742; color: #ded3dd; }
+.key.absent { border-color: #584456; background: #271d29; color: #c5b5c3; }
 .tile.correct::after, .tile.present::after, .tile.absent::after { position: absolute; top: 3px; right: 4px; font-size: 9px; opacity: .8; }
 .tile.correct::after { content: '✦'; }
 .tile.present::after { content: '◆'; }
@@ -54,7 +55,7 @@ h1 i { color: #d8b6d5; font-weight: 400; }
 .keyboard { display: grid; gap: 5px; max-width: 445px; margin: 0 auto; }
 .keyboard-row { display: flex; gap: 4px; justify-content: center; }
 .keyboard-row:nth-child(2) { padding-inline: 4.5%; }
-.key { flex: 1 1 0; min-width: 0; min-height: 45px; padding: 0; border: 1px solid #785f78; border-radius: 4px; background: #4d3a50; color: #fcf3f8; font-size: clamp(11px, 3.2vw, 14px); font-weight: 750; }
+.key { flex: 1 1 0; min-width: 0; min-height: 45px; padding: 0; border: 1px solid #efdee7; border-radius: 4px; background: #e8d7e2; color: #302036; font-size: clamp(11px, 3.2vw, 14px); font-weight: 750; }
 .key.key-wide { flex: 1.45 1 0; font-size: 11px; }
 .key:active:not(:disabled) { filter: brightness(1.25); }
 .key:disabled { opacity: 1; }
