@@ -11,13 +11,13 @@
   <!-- Load before parsing the scene, as in MindAR's documented examples. -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
   <div id="ar-view" aria-hidden="true">
     <a-scene
       embedded
-      mindar-image="imageTargetSrc: ./assets/nox-target.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no"
+      mindar-image="imageTargetSrc: ./assets/nox-target.mind?v=2; autoStart: false; uiLoading: no; uiScanning: no; uiError: no"
       color-space="sRGB"
       renderer="colorManagement: true; physicallyCorrectLights: true; alpha: true; antialias: true"
       vr-mode-ui="enabled: false"
@@ -51,7 +51,7 @@
     <div class="welcome-inner">
       <p class="eyebrow"><span aria-hidden="true">✦</span> A LITTLE MAGIC AWAITS <span aria-hidden="true">✦</span></p>
       <div class="illustration-wrap" aria-hidden="true">
-        <div class="illustration-ring"><img src="./assets/nox-rune.png" alt=""></div>
+        <div class="illustration-ring"><img src="./assets/nox-rune.png?v=2" alt=""></div>
         <span class="sparkle sparkle-one">✧</span><span class="sparkle sparkle-two">✦</span>
       </div>
       <h1>The Eye <i>of</i> Nox</h1>

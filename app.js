@@ -167,7 +167,7 @@
       return;
     }
     try {
-      const [response] = await Promise.all([fetch('./assets/nox-target.mind'), waitForScene()]);
+      const [response] = await Promise.all([fetch('./assets/nox-target.mind?v=2'), waitForScene()]);
       if (!response.ok || (await response.arrayBuffer()).byteLength < 100) throw new Error('target missing or empty');
       system = scene.systems['mindar-image-system'];
       if (!system) throw new Error('MindAR system unavailable');

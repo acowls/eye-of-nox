@@ -9,7 +9,7 @@ from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZE = 1200
@@ -18,7 +18,7 @@ INK = '#302036'
 PLUM = '#57405d'
 FADE = '#9b7b79'
 GOLD = '#ae865a'
-PAPER = '#e8d8b7'
+PAPER = '#ffffff'
 
 
 def bezier(p0, p1, p2, p3, n=50):
@@ -55,13 +55,11 @@ def diamond(draw, x, y, w, h, fill=PLUM):
 
 
 def make_target():
-    # Irregular paper grain stays subtle enough to preserve the ink features.
-    grain = Image.new('RGB', (SIZE, SIZE), PAPER)
-    noise = Image.new('L', (SIZE // 6, SIZE // 6))
-    noise.putdata([R.randrange(142, 235) for _ in range(noise.width * noise.height)])
-    noise = noise.resize((SIZE, SIZE), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(4))
-    warm = Image.merge('RGB', (noise.point(lambda p: min(255, p+21)), noise.point(lambda p: min(255, p+6)), noise.point(lambda p: max(0, p-19))))
-    image = Image.blend(grain, warm, .21)
+    # Skip the former parchment grain while keeping the same random motif
+    # positions. The white background needs much less ink when printed.
+    for _ in range((SIZE // 6) ** 2):
+        R.randrange(142, 235)
+    image = Image.new('RGB', (SIZE, SIZE), PAPER)
     d = ImageDraw.Draw(image)
 
     # A broken, deliberately off-centre chart: useful structure without relying
@@ -95,7 +93,7 @@ def make_target():
     # Central dragon eye. Both eyelids are different freehand curves.
     upper = bezier((305, 560), (395, 397), (691, 348), (913, 521))
     lower = bezier((913, 521), (795, 720), (449, 736), (305, 560))
-    d.polygon(upper + lower, fill='#f0d5bc', outline=INK, width=8)
+    d.polygon(upper + lower, fill=PAPER, outline=INK, width=8)
     d.line(bezier((318, 534), (432, 357), (729, 321), (932, 501)), fill=PLUM, width=5)
     d.line(bezier((325, 585), (482, 755), (746, 752), (903, 555)), fill=GOLD, width=5)
     d.ellipse((478, 420, 728, 670), fill='#88608c', outline=INK, width=7)
@@ -126,7 +124,7 @@ def make_target():
 
     # Crescent and a small, uneven crystal cluster, upper-right.
     d.ellipse((917, 99, 1083, 265), fill=INK)
-    d.ellipse((967, 76, 1101, 221), fill='#e5d3b2')
+    d.ellipse((967, 76, 1101, 221), fill=PAPER)
     d.arc((929, 111, 1070, 253), 75, 252, fill=GOLD, width=3)
     for x, y, w, h in [(1000, 309, 20, 47), (1047, 325, 16, 34), (954, 321, 13, 27)]:
         diamond(d, x, y, w, h, '#ac8a9b')

@@ -14,9 +14,9 @@ Run the word-game logic checks with `node --test tests/wordle.test.mjs`. The res
 
 ## Isla’s birthday rune
 
-There is also a **separate** birthday experience at <https://acowls.github.io/eye-of-nox/birthday/>. The original rune, its crystal and its QR code are unchanged.
+There is also a **separate** birthday experience at <https://acowls.github.io/eye-of-nox/birthday/>. The original crystal and both QR codes are unchanged.
 
-1. Print [`birthday/print/nox-rune-a4.pdf`](birthday/print/nox-rune-a4.pdf) on A4 at **100% / actual size**. The square is approximately 150 mm on each side.
+1. Print [`birthday/print/nox-rune-a4.pdf`](birthday/print/nox-rune-a4.pdf) on A4 at **100% / actual size**. The white-background square is approximately 150 mm on each side.
 2. Scan [`birthday/print/launch-qr.png`](birthday/print/launch-qr.png) separately from the printed illustration and open the page in iPhone Safari.
 3. Allow the camera and point it at the entire **birthday rune**. The supplied full-body halfling artwork appears above an inscribed disc. “Happy Birthday Isla” is arranged around the lower edge. Move slowly and keep the illustration in view.
 
@@ -26,11 +26,11 @@ The character is a **flat transparent image** that faces the camera, not a 3D mo
 
 ## Start here
 
-1. Print [`print/nox-rune-a4.pdf`](print/nox-rune-a4.pdf) on **A4 at 100% / actual size**. The square illustration should measure approximately **150 × 150 mm**. Place it flat in good light, without glare. Do not crop it or print a different image.
+1. Print [`print/nox-rune-a4.pdf`](print/nox-rune-a4.pdf) on **A4 at 100% / actual size**. The white-background square should measure approximately **150 × 150 mm**. Place it flat in good light, without glare. Do not crop it or print a different image.
 2. Scan the separate [`print/launch-qr.png`](print/launch-qr.png), or open <https://acowls.github.io/eye-of-nox/> **directly in Safari on the iPhone**.
 3. Tap **Begin the magic** and allow the camera. Hold the whole illustration in view. A crystal should appear; tap it to reveal the message. The **Read the message** button is an alternative if tapping the crystal is difficult.
 
-The `.mind` file was compiled from the exact image in `assets/nox-rune.png`. The print sheet contains that same image, uncropped. The QR code must be **separate** from the illustration, not drawn on or over it. Replacing the image means recompiling it and printing a new sheet.
+The tracking files were recompiled from the white-background artwork. For reliable recognition, print the updated sheets; older parchment-coloured prints may not track as well. Each print sheet contains the same image as its tracking file, uncropped. The QR code must be **separate** from the illustration, not drawn on or over it. Replacing the image means recompiling it and printing a new sheet.
 
 ### Tracking-first diagnostic
 
@@ -65,7 +65,7 @@ Record the iPhone model and iOS version. Use Safari over HTTPS, not a `file://` 
 - Move the target out of view and back. Try portrait/landscape rotation and a page reload.
 - A few minutes of tracking for heat, battery use and stability. If tracking is poor, try better light, less glare and a different distance first.
 
-**Status:** a desktop Chromium test with a simulated camera feed detected the rune, opened the clue on tap, lost tracking and reacquired it. Missing-target, missing-library, denied-camera, repository-subpath and shape-mode checks also passed. The phone, paper and real-world tracking still require hands-on validation. These checks do not prove that every iPhone or lighting condition will work.
+**Status:** a desktop Chromium test with a simulated camera feed detected both white-background runes, showed the correct effects and recovered after tracking loss. The two runes did not trigger each other in this test. Missing-target, missing-library, denied-camera, repository-subpath and shape-mode checks also passed. The phone, paper and real-world tracking still require hands-on validation. These checks do not prove that every iPhone or lighting condition will work.
 
 There is an [open upstream report](https://github.com/hiukim/mind-ar-js/issues/581) of MindAR 1.2.5 failing to start on an iPhone 16 Pro Max with iOS 27.0 because of a shader error. This is a device-specific report, not a confirmed failure on every iPhone; record the actual model and iOS version when testing.
 
@@ -75,7 +75,9 @@ There is an [open upstream report](https://github.com/hiukim/mind-ar-js/issues/5
 2. Download the resulting `.mind` file and replace `assets/nox-target.mind`. Keep a copy of the exact source image as `assets/nox-rune.png`.
 3. Recreate the print sheet without cropping, stretching, or overlaying the image. Print a new sheet; test it on the phone. The included original artwork and sheet were created by `scripts/make-art.py` using Pillow. Running it changes/recreates both; always recompile afterwards.
 
-The supplied target was compiled with MindAR 1.2.5. At the 800 × 800 matching scale, the compiler identified 483 features, distributed across all nine regions of a 3 × 3 grid. That is encouraging but is not a substitute for testing the printed target.
+When republishing a changed target, increment its `?v=` asset versions in the page and app together so a browser doesn't keep the old tracking file.
+
+The supplied targets were compiled with MindAR 1.2.5. Their feature distribution is useful as a preliminary check, but it is not a substitute for testing the printed sheets on the intended iPhone.
 
 ## Implementation notes
 

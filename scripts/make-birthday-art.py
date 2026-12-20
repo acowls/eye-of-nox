@@ -9,7 +9,7 @@ from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'birthday/assets'
@@ -20,7 +20,7 @@ PLUM = '#60476c'
 TEAL = '#457978'
 GOLD = '#aa8660'
 FADE = '#a68a8c'
-PARCHMENT = '#e8d6c3'
+PAPER = '#ffffff'
 
 
 def font(size, serif=True):
@@ -60,12 +60,11 @@ def diamond(d, x, y, w, h, fill=PLUM):
 
 def make_target():
     size = 1200
-    grain = Image.new('RGB', (size, size), PARCHMENT)
-    noise = Image.new('L', (200, 200))
-    noise.putdata([R.randrange(145, 235) for _ in range(200 * 200)])
-    noise = noise.resize((size, size), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(4))
-    warm = Image.merge('RGB', (noise.point(lambda p: min(255, p+18)), noise.point(lambda p: min(255, p+3)), noise.point(lambda p: max(0, p-6))))
-    image = Image.blend(grain, warm, .22)
+    # Skip the former parchment grain while keeping the same random motif
+    # positions. The white background needs much less ink when printed.
+    for _ in range(200 * 200):
+        R.randrange(145, 235)
+    image = Image.new('RGB', (size, size), PAPER)
     d = ImageDraw.Draw(image)
 
     d.rectangle((22, 22, 1177, 1177), outline=INK, width=4)
@@ -91,7 +90,7 @@ def make_target():
             d.line((x+5, y, x+R.randrange(12, 25), y-R.randrange(4, 12)), fill=FADE, width=1)
 
     # An off-centre, faceted star set into a broken magic diagram.
-    d.ellipse((361, 345, 823, 808), fill='#dac2bb', outline=INK, width=5)
+    d.ellipse((361, 345, 823, 808), fill=PAPER, outline=INK, width=5)
     d.ellipse((382, 366, 802, 787), outline=GOLD, width=3)
     cx, cy = 592, 575
     vertices = []

@@ -117,7 +117,7 @@
     }
     try {
       const results = await Promise.all([
-        fetch('./assets/nox-target.mind'), fetch('./assets/warlock.png'),
+        fetch('./assets/nox-target.mind?v=2'), fetch('./assets/warlock.png'),
         fetch('./assets/birthday-disc.png'), waitForScene()
       ]);
       for (const response of results.slice(0, 3)) {
