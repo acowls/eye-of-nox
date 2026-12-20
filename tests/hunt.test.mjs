@@ -18,7 +18,10 @@ test('the complete pack and all six tracking targets exist', async () => {
     '../hunt/assets/targets/laundry.png', '../hunt/assets/targets/boardgames.png',
     '../hunt/assets/targets/pottery.png', '../birthday/assets/nox-rune.png',
     '../hunt/assets/targets/hunt.mind', '../hunt/assets/audio/cello-reveal.mp3',
-    '../hunt/assets/audio/six-strings-guard.mp3'
+    '../hunt/assets/audio/six-strings-guard.mp3', '../hunt/assets/audio/a-clean-note-rings.mp3',
+    '../hunt/assets/audio/stake-your-claim.mp3', '../hunt/assets/audio/another-holds-notes.mp3',
+    '../hunt/assets/audio/beneath-the-steps.mp3', '../hunt/assets/audio/a-spinning-wheel.mp3',
+    '../hunt/assets/audio/happy-birthday.mp3', '../hunt/assets/audio/four-strings.mp3'
   ];
   await Promise.all(files.map(file => access(new URL(file, import.meta.url))));
 });

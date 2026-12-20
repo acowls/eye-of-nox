@@ -1,7 +1,7 @@
 import { detectPitch, frequencyToNote, isInRange } from './pitch-core.mjs';
 import { advanceSequence, StableNoteGate } from './sequence-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
-import { STORY } from '../hunt/story.mjs?v=1';
+import { STORY } from '../hunt/story.mjs?v=2';
 
 const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
 const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-bard-v1' : 'eye-of-nox-bard-v1';
@@ -22,6 +22,7 @@ const tunerState = $('#tuner-state');
 const needle = $('#needle');
 const reward = $('#reward');
 const rewardTitle = $('#reward-title');
+const rewardAudio = $('#hunt-reward-audio');
 const gate = new StableNoteGate();
 let mode = 'focused';
 let progress = 0;
@@ -37,6 +38,7 @@ let analyser;
 let samples;
 let animationFrame;
 let rewardTimer;
+let rewardAudioGeneration = 0;
 let lastAnalysis = 0;
 
 function showStatus(message, tone = '') {
@@ -179,11 +181,46 @@ function waitForResume(promise) {
   });
 }
 
+function stopRewardAudio() {
+  rewardAudioGeneration += 1;
+  rewardAudio.pause();
+  rewardAudio.currentTime = 0;
+  rewardAudio.muted = false;
+}
+
+function primeRewardAudio() {
+  // Attempt to unlock this same element during the Start listening tap.
+  // A visible audio control remains available if Safari rejects autoplay.
+  const run = ++rewardAudioGeneration;
+  rewardAudio.muted = true;
+  try {
+    Promise.resolve(rewardAudio.play()).then(() => {
+      if (run !== rewardAudioGeneration) return;
+      rewardAudio.pause();
+      rewardAudio.currentTime = 0;
+      rewardAudio.muted = false;
+    }, () => {
+      if (run === rewardAudioGeneration) rewardAudio.muted = false;
+    });
+  } catch (_) {
+    rewardAudio.muted = false;
+  }
+}
+
+function playRewardAudio() {
+  stopRewardAudio();
+  try {
+    const attempt = rewardAudio.play();
+    if (attempt) attempt.catch(() => { /* The audio controls provide a manual fallback. */ });
+  } catch (_) { /* The audio controls provide a manual fallback. */ }
+}
+
 function showReward(focus = true) {
   reward.hidden = false;
   $('#reward-text').textContent = HUNT ? STORY.bard_reward : REVEALED_CLUE;
   $('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
   if (focus) {
+    if (HUNT && !document.hidden) playRewardAudio();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     reward.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
     try { rewardTitle.focus({ preventScroll: true }); } catch (_) { rewardTitle.focus(); }
@@ -316,8 +353,13 @@ async function startListening() {
 }
 
 micButton.addEventListener('click', () => {
-  if (listeningState === 'idle') startListening();
-  else stopListening(listeningState === 'requesting' ? 'Microphone request cancelled.' : undefined);
+  if (listeningState === 'idle') {
+    if (HUNT) {
+      $('#hunt-recording audio').pause();
+      primeRewardAudio();
+    }
+    startListening();
+  } else stopListening(listeningState === 'requesting' ? 'Microphone request cancelled.' : undefined);
 });
 
 ranges.forEach((input) => {
@@ -346,6 +388,7 @@ resetButton.addEventListener('click', () => {
 $('#play-again').addEventListener('click', () => {
   clearTimeout(rewardTimer);
   rewardTimer = undefined;
+  stopRewardAudio();
   solved = false;
   progress = 0;
   saveSolved(false);
@@ -361,12 +404,14 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => {
   if (listeningState !== 'idle') stopListening('Microphone stopped while the page was away. Tap Start listening to continue.');
+  stopRewardAudio();
 });
 
 if (HUNT) {
   $('.back-link').href = '../hunt/';
   $('#verse-text').textContent = STORY.bard_verse;
   $('#hunt-recording').hidden = false;
+  $('#hunt-reward-recording').hidden = false;
   $('.hunt-return').hidden = false;
 }
 solved = restoreSolved();

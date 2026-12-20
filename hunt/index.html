@@ -7,11 +7,11 @@
   <title>The Eye of Nox · The Hunt</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../styles.css?v=2">
-  <link rel="stylesheet" href="./hunt.css?v=1">
+  <link rel="stylesheet" href="./hunt.css?v=2">
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <script src="../birthday/billboard.js"></script>
-  <script type="module" src="./app.mjs?v=1"></script>
+  <script type="module" src="./app.mjs?v=4"></script>
 </head>
 <body>
   <div id="ar-view" aria-hidden="true">
@@ -63,10 +63,11 @@
       <p class="intro">Some secrets are waiting to be seen.</p>
       <div class="divider" aria-hidden="true"><span>✧</span></div>
       <p class="instructions">Find a rune, then point your camera at the entire illustration. Turn your sound on for the bard’s magic.</p>
+      <section class="dart-recording" aria-labelledby="dart-recording-title"><p id="dart-recording-title">Dartboard clue · tap to listen</p><audio id="dartboard-audio" controls preload="metadata" playsinline src="./assets/audio/another-holds-notes.mp3" aria-label="Listen to the dartboard clue">Your browser cannot play this recording.</audio></section>
       <button id="start" class="primary-button" type="button" disabled>Preparing the magic…</button>
       <p class="camera-note">Camera and microphone stay on your device. Use Safari over HTTPS and allow access when asked.</p>
       <p class="help-link">Having trouble? <a href="#help">A little help</a></p>
-      <div id="help" class="help-copy">Use Safari on an iPhone. Allow Camera and hold the whole rune in good light. If sound does not start automatically, tap Play the bard.</div>
+      <div id="help" class="help-copy">Use Safari on an iPhone. Allow Camera and hold the whole rune in good light. If sound does not start automatically, tap the play button.</div>
     </div>
   </main>
 
@@ -75,11 +76,15 @@
     <div id="viewfinder" class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span><b>✧</b></div>
     <div class="camera-footer">
       <div class="status-card" role="status" aria-live="polite"><span id="status-icon" class="status-icon" aria-hidden="true">✧</span><div><strong id="status-title">Opening the eye…</strong><p id="status-text">Allow camera access if asked.</p></div></div>
+      <button id="play-noticeboard" class="read-clue" type="button" hidden>▶ Play the lyre clue</button>
       <button id="play-bard" class="read-clue" type="button" hidden>▶ Play the bard</button>
+      <button id="play-birthday" class="read-clue" type="button" hidden>▶ Play birthday message</button>
       <a id="next" class="read-clue hunt-next" hidden></a>
     </div>
   </section>
   <audio id="cello-audio" src="./assets/audio/cello-reveal.mp3" preload="auto" playsinline></audio>
+  <audio id="birthday-audio" src="./assets/audio/happy-birthday.mp3" preload="auto" playsinline></audio>
+  <audio id="noticeboard-audio" src="./assets/audio/four-strings.mp3" preload="auto" playsinline></audio>
   <div id="error-overlay" class="modal-overlay" hidden><section class="error-card" role="alertdialog" aria-modal="true" aria-labelledby="error-title" aria-describedby="error-text"><div class="clue-ornament" aria-hidden="true">✧</div><h2 id="error-title">The eye couldn't open</h2><p id="error-text"></p><button id="retry" class="primary-button" type="button">Try again</button></section></div>
   <noscript><div class="no-script">This experience needs JavaScript and camera access. Please enable JavaScript and reopen in Safari.</div></noscript>
 </body>

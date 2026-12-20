@@ -1,6 +1,6 @@
 import { INGREDIENTS, isCorrectOrder, isValidSelection, toggleIngredient } from './puzzle-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
-import { STORY } from '../hunt/story.mjs?v=1';
+import { STORY } from '../hunt/story.mjs?v=4';
 
 const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
 const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-alchemist-v1' : 'eye-of-nox-alchemist-v1';
@@ -16,10 +16,12 @@ const potionTitle = document.querySelector('#potion-title');
 const potionDescription = document.querySelector('#potion-description');
 const reward = document.querySelector('#reward');
 const rewardTitle = document.querySelector('#reward-title');
+const rewardAudio = document.querySelector('#hunt-reward-audio');
 let selection = [];
 let phase = 'selecting';
 let failed = false;
 let brewTimer;
+let rewardAudioGeneration = 0;
 
 function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,12 +92,47 @@ function render() {
   }
 }
 
+function stopRewardAudio() {
+  rewardAudioGeneration += 1;
+  rewardAudio.pause();
+  rewardAudio.currentTime = 0;
+  rewardAudio.muted = false;
+}
+
+function primeRewardAudio() {
+  // Unlock this element during the Brew tap before the bubbling animation.
+  // The controls still work if Safari does not permit automatic playback.
+  const run = ++rewardAudioGeneration;
+  rewardAudio.muted = true;
+  try {
+    Promise.resolve(rewardAudio.play()).then(() => {
+      if (run !== rewardAudioGeneration) return;
+      rewardAudio.pause();
+      rewardAudio.currentTime = 0;
+      rewardAudio.muted = false;
+    }, () => {
+      if (run === rewardAudioGeneration) rewardAudio.muted = false;
+    });
+  } catch (_) {
+    rewardAudio.muted = false;
+  }
+}
+
+function playRewardAudio() {
+  stopRewardAudio();
+  try {
+    const attempt = rewardAudio.play();
+    if (attempt) attempt.catch(() => { /* The audio controls provide a manual fallback. */ });
+  } catch (_) { /* The audio controls provide a manual fallback. */ }
+}
+
 function showReward() {
   brewTimer = undefined;
   phase = 'solved';
   document.querySelector('#reward-text').textContent = HUNT ? STORY.alchemist_reward : REVEALED_CLUE;
   document.querySelector('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
   render();
+  if (HUNT && !document.hidden) playRewardAudio();
   showStatus('The potion reveals a message.', 'success');
   saveState();
   reward.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
@@ -127,6 +164,7 @@ brewButton.addEventListener('click', () => {
     showStatus('The potion stays quiet. Reconsider the order and try again.', 'error');
     return;
   }
+  if (HUNT && !prefersReducedMotion()) primeRewardAudio();
   failed = false;
   phase = 'brewing';
   render();
@@ -144,6 +182,7 @@ clearButton.addEventListener('click', () => {
   if (phase === 'brewing') return;
   clearTimeout(brewTimer);
   brewTimer = undefined;
+  stopRewardAudio();
   selection = [];
   phase = 'selecting';
   failed = false;
@@ -153,9 +192,12 @@ clearButton.addEventListener('click', () => {
   saveState();
 });
 
+window.addEventListener('pagehide', stopRewardAudio);
+
 if (HUNT) {
   document.querySelector('.back-link').href = '../hunt/';
   document.querySelector('.hunt-return').hidden = false;
+  document.querySelector('#hunt-reward-recording').hidden = false;
 }
 restoreState();
 if (phase === 'solved') {

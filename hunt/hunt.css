@@ -1,4 +1,7 @@
 .hunt-next { width: fit-content; text-align: center; text-decoration: none; line-height: 44px; }
 .camera-footer { pointer-events: none; }
 .camera-footer button, .camera-footer a { pointer-events: auto; }
+.dart-recording { max-width: 320px; margin: 0 auto 20px; padding: 13px; border: 1px solid #775f77; border-radius: 5px; background: #38263d99; }
+.dart-recording p { margin: 0 0 9px; color: #e3cddc; font-size: 12px; }
+.dart-recording audio { width: 100%; }
 @media (max-height: 700px) { .camera-footer { padding-top: 15px; } .status-card { min-height: 54px; padding: 10px; } }

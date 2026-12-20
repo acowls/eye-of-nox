@@ -2,11 +2,11 @@
 export const STORY = Object.freeze({
   "version": 1,
   "start": "Where tiny arrows take their flight,\nA numbered circle waits in sight.\nFind the board where players aim—\nYour quest begins beside the game.",
-  "dartboard": "Another board holds notes, not scores;\nIts messages may open doors.\nLook up high, where notices stay,\nAnd find the rune to lead the way.",
+  "dartboard": "Another holds notes, not scores;\nIts messages may lead the way.\nLook above, where notices stay,\nAnd find the rune to win the day.",
   "noticeboard": "This lyre has a taller cousin: four strings, a wooden voice and a bow.",
   "bard_verse": "Six strings guard the ancient gate.\nThree notes shall determine your fate.\nFrom deepest thunder to the brightest flame,\nPlay the correct notes to advance the game.",
-  "bard_reward": "A clean note rings; now clothes take flight.\nLike rogues, they slip from sight.\nFind the secret passage down below,\nWhere shirts and socks on wash day go.",
-  "wordle_reward": "Steak your claim, but don't show your hand—\nFind the cupboard where board games stand.",
+  "bard_reward": "A clean note rings; now clothes take flight.\nLike rogues, they slip from sight.\nFind the secret passage down below,\nWhere soiled tights and grubby tunics go.",
+  "wordle_reward": "Stake your claim, but don't show your hand—\nFind the cupboard and take a stand.",
   "lock_reward": "A spinning wheel that travels nowhere\nTurns humble clay to vessels fair.\nSeek the shed where pots are spun;\nThere the next enchantment has begun.",
   "alchemist_reward": "Beneath the steps where shadows rest,\nYour final treasure sleeps inside a chest.",
   "final": "Happy Birthday, Isla!"

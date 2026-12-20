@@ -1,6 +1,6 @@
 import { GEMS, chooseSecret, isValidSelection, scoreGuess, toggleGem } from './lock-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
-import { STORY } from '../hunt/story.mjs?v=1';
+import { STORY } from '../hunt/story.mjs?v=4';
 
 const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
 const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-lock-v1' : 'eye-of-nox-arcane-lock-v1';
@@ -22,10 +22,12 @@ const sealTitle = document.querySelector('#seal-title');
 const sealDescription = document.querySelector('#seal-description');
 const reward = document.querySelector('#reward');
 const rewardTitle = document.querySelector('#reward-title');
+const rewardAudio = document.querySelector('#hunt-reward-audio');
 const rows = [];
 let game;
 let phase = 'playing';
 let openingTimer;
+let rewardAudioGeneration = 0;
 
 function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -193,6 +195,40 @@ function render() {
   }
 }
 
+function stopRewardAudio() {
+  rewardAudioGeneration += 1;
+  rewardAudio.pause();
+  rewardAudio.currentTime = 0;
+  rewardAudio.muted = false;
+}
+
+function primeRewardAudio() {
+  // Unlock this element during the winning tap before the opening animation.
+  // The controls still work if Safari does not permit automatic playback.
+  const run = ++rewardAudioGeneration;
+  rewardAudio.muted = true;
+  try {
+    Promise.resolve(rewardAudio.play()).then(() => {
+      if (run !== rewardAudioGeneration) return;
+      rewardAudio.pause();
+      rewardAudio.currentTime = 0;
+      rewardAudio.muted = false;
+    }, () => {
+      if (run === rewardAudioGeneration) rewardAudio.muted = false;
+    });
+  } catch (_) {
+    rewardAudio.muted = false;
+  }
+}
+
+function playRewardAudio() {
+  stopRewardAudio();
+  try {
+    const attempt = rewardAudio.play();
+    if (attempt) attempt.catch(() => { /* The audio controls provide a manual fallback. */ });
+  } catch (_) { /* The audio controls provide a manual fallback. */ }
+}
+
 function showReward(focus = true) {
   openingTimer = undefined;
   phase = 'solved';
@@ -202,6 +238,7 @@ function showReward(focus = true) {
   showStatus('The seal is broken. A message appears.', 'success');
   saveState();
   if (focus) {
+    if (HUNT && !document.hidden) playRewardAudio();
     reward.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
     try { rewardTitle.focus({ preventScroll: true }); } catch (_) { rewardTitle.focus(); }
   }
@@ -234,6 +271,7 @@ submitButton.addEventListener('click', () => {
   game.guesses.push(guess);
   game.draft = [];
   if (result.inPlace === 4) {
+    if (HUNT && !prefersReducedMotion()) primeRewardAudio();
     phase = 'opening';
     render();
     showStatus('The seal begins to open…', 'success');
@@ -257,6 +295,7 @@ newLockButton.addEventListener('click', () => {
   if (phase === 'playing' && (game.guesses.length || game.draft.length) && !window.confirm('Start a new lock? Your current attempts will be cleared.')) return;
   clearTimeout(openingTimer);
   openingTimer = undefined;
+  stopRewardAudio();
   game = { secret: chooseSecret(game.secret), guesses: [], draft: [] };
   phase = 'playing';
   render();
@@ -264,9 +303,12 @@ newLockButton.addEventListener('click', () => {
   saveState();
 });
 
+window.addEventListener('pagehide', stopRewardAudio);
+
 if (HUNT) {
   document.querySelector('.back-link').href = '../hunt/';
   document.querySelector('.hunt-return').hidden = false;
+  document.querySelector('#hunt-reward-recording').hidden = false;
 }
 buildHistory();
 game = restoreState() || { secret: chooseSecret(), guesses: [], draft: [] };

@@ -7,19 +7,19 @@
 Print [`print/hunt-pack-a4.pdf`](print/hunt-pack-a4.pdf) on A4 at **100% / actual size**, with no “fit to page”. It contains all eight sheets below; individual PDFs are also in [`print/`](print/). Each rune square should measure about **15 cm across**. Keep the QR separate from the rune artwork; don’t crop, cover or mark the squares. Labels below each square are for the organiser and are not part of the tracking image.
 
 1. **First clue** — hand [`01-first-clue.pdf`](print/01-first-clue.pdf) to Isla. No hiding spot.
-2. **Dartboard** — place [`02-dartboard-qr-and-clue.pdf`](print/02-dartboard-qr-and-clue.pdf) beside the dartboard. It contains the hunt’s **one QR code** and the written clue to the notice board. Scan the QR using the iPhone camera, open it in Safari and allow Camera. Keep the site available to scan every rune.
-3. **Top of notice board** — [`03-noticeboard-rune.pdf`](print/03-noticeboard-rune.pdf). Reveals a lyre and a hint toward the cello.
+2. **Dartboard** — place [`02-dartboard-qr-and-clue.pdf`](print/02-dartboard-qr-and-clue.pdf) beside the dartboard. It contains the hunt’s **one QR code** and the written clue to the notice board. Scan the QR using the iPhone camera and open it in Safari; tap the dartboard audio player to hear the clue. Allow Camera and keep the site available to scan every rune.
+3. **Top of notice board** — [`03-noticeboard-rune.pdf`](print/03-noticeboard-rune.pdf). Reveals a lyre and a spoken hint toward the cello. Tap **Play the lyre clue** if the sound is blocked or to hear it again.
 4. **Cello** — [`04-cello-rune.pdf`](print/04-cello-rune.pdf). Reveals the bard’s record and plays a reveal sound followed by the bard. Tap **Play the bard** if Safari blocks automatic audio. Open the strings page to replay the voice and solve the musical puzzle. The reward leads to the laundry chute.
 5. **Laundry chute** — [`05-laundry-rune.pdf`](print/05-laundry-rune.pdf). Opens the word game; its answer is **CRYPT**. Solving it reveals the board-game cupboard clue. If all six guesses are used, **Play again** retries the same word.
 6. **Board-game cupboard** — [`06-boardgames-rune.pdf`](print/06-boardgames-rune.pdf). Opens the gem-order/Mastermind puzzle. Solving it reveals the pottery shed clue.
 7. **Pottery wheel or shed** — [`07-pottery-rune.pdf`](print/07-pottery-rune.pdf). Opens the potion puzzle. Solving it reveals the chest clue.
-8. **Front of chest under the stairs** — [`08-chest-rune.pdf`](print/08-chest-rune.pdf). Reveals the birthday character and “Happy Birthday Isla”.
+8. **Front of chest under the stairs** — [`08-chest-rune.pdf`](print/08-chest-rune.pdf). Reveals the birthday character and “Happy Birthday Isla”, with the birthday recording. Tap **Play birthday message** if the sound is blocked or to hear it again.
 
 There are **six AR runes and one QR code**. The old main-site and birthday QR codes belong to the older separate experiences; do not substitute them for the hunt QR. After each puzzle, use **Return to the rune scanner**, tap Begin the magic again, and scan the next rune. The labels reveal locations, so cover or trim the label *only*, not the square, if you want them hidden from Isla.
 
 ## Audio and words for future recordings
 
-Place source recordings in [`../audio/incoming/`](../audio/incoming/); they are ignored by Git and are not automatically added to the site. Tell us what each file is for so it can be prepared and connected. The inbox currently contains `six-strings-guard.mp3`, `magical-reveal.mp3` and the alternative `mystical-reveal.mp3`. The hunt currently uses the first two: the cello plays `magical-reveal.mp3` followed by the bard, and the bard page can replay `six-strings-guard.mp3` alone. The alternative is not used. Audio deliberately added to the public website can be downloaded by anyone.
+Place source recordings in [`../audio/incoming/`](../audio/incoming/); they are ignored by Git and are not automatically added to the site. Tell us what each file is for so it can be prepared and connected. The hunt uses `another-holds-notes.mp3` at the dartboard, `four-strings.mp3` at the notice board, `six-strings-guard.mp3` and `magical-reveal.mp3` for the cello, `a-clean-note-rings.mp3` after the strings are solved, `stake-your-claim.mp3` after the word puzzle, `a-spinning-wheel.mp3` after the gem lock, `beneath-the-steps.mp3` after the potion puzzle, and `happy-birthday.mp3` at the chest. The dartboard recording plays when tapped; the rewards offer audio controls if automatic playback is blocked. `mystical-reveal.mp3` remains an unused alternative. Audio deliberately added to the public website can be downloaded by anyone.
 
 The bard’s existing spoken verse is:
 
@@ -28,7 +28,7 @@ The bard’s existing spoken verse is:
 > From deepest thunder to the brightest flame,<br>
 > Play the correct notes to advance the game.
 
-Suggested scripts for recordings later (currently **written only**, not automatic speech):
+Scripts for the clues (the dartboard, notice board, all four solved-puzzle clues and final message have recordings connected):
 
 **Opening clue → dartboard**
 
@@ -39,10 +39,10 @@ Suggested scripts for recordings later (currently **written only**, not automati
 
 **Dartboard → notice board**
 
-> Another board holds notes, not scores;<br>
-> Its messages may open doors.<br>
-> Look up high, where notices stay,<br>
-> And find the rune to lead the way.
+> Another holds notes, not scores;<br>
+> Its messages may lead the way.<br>
+> Look above, where notices stay,<br>
+> And find the rune to win the day.
 
 **Notice board → cello**
 
@@ -53,12 +53,12 @@ Suggested scripts for recordings later (currently **written only**, not automati
 > A clean note rings; now clothes take flight.<br>
 > Like rogues, they slip from sight.<br>
 > Find the secret passage down below,<br>
-> Where shirts and socks on wash day go.
+> Where soiled tights and grubby tunics go.
 
 **Solved word → board-game cupboard**
 
-> Steak your claim, but don't show your hand—<br>
-> Find the cupboard where board games stand.
+> Stake your claim, but don't show your hand—<br>
+> Find the cupboard and take a stand.
 
 **Solved gems → pottery shed**
 

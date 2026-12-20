@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css?v=3">
   <link rel="stylesheet" href="../hunt/game.css?v=1">
-  <script type="module" src="./app.mjs?v=3"></script>
+  <script type="module" src="./app.mjs?v=4"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -48,8 +48,9 @@
         </details>
       </div>
       <section id="hunt-reward" class="hunt-reward" aria-labelledby="hunt-reward-title" hidden>
-        <h2 id="hunt-reward-title">A message appears</h2>
+        <h2 id="hunt-reward-title" tabindex="-1">A message appears</h2>
         <p id="hunt-reward-text"></p>
+        <div class="hunt-recording"><audio id="hunt-reward-audio" controls preload="metadata" playsinline src="../hunt/assets/audio/stake-your-claim.mp3" aria-label="Listen to the next clue">Your browser cannot play this recording.</audio></div>
         <a class="hunt-return" href="../hunt/">Return to the rune scanner</a>
       </section>
       <p class="privacy">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>

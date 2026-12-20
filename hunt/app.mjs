@@ -1,11 +1,18 @@
-import { STORY } from './story.mjs?v=1';
+import { STORY } from './story.mjs?v=4';
 
 const $ = selector => document.querySelector(selector);
 const scene = $('a-scene');
 const audio = $('#cello-audio');
+const birthdayAudio = $('#birthday-audio');
+const noticeboardAudio = $('#noticeboard-audio');
+const runeRecordings = [audio, birthdayAudio, noticeboardAudio];
+const dartboardAudio = $('#dartboard-audio');
 const start = $('#start');
 const next = $('#next');
 const playBard = $('#play-bard');
+const playBirthday = $('#play-birthday');
+const playNoticeboard = $('#play-noticeboard');
+const audioGenerations = new WeakMap();
 const targets = {
   noticeboard: { title: 'A bard’s lyre', text: STORY.noticeboard },
   cello: { title: 'The bard’s recording', text: 'Listen to the bard, then open the enchanted strings.', href: '../bard/?hunt=1', label: 'Open the bard’s strings' },
@@ -18,6 +25,8 @@ let system;
 let phase = 'preparing';
 let active = null;
 let celloPlayed = false;
+let birthdayPlayed = false;
+let noticeboardPlayed = false;
 let startupTimer;
 
 function status(title, text, found = false) {
@@ -31,7 +40,8 @@ function stopCamera() {
   const video = system?.video;
   if (video?.srcObject) video.srcObject.getTracks().forEach(track => track.stop());
   if (system?.controller && phase === 'running') system.controller.stopProcessVideo();
-  audio.pause();
+  runeRecordings.forEach(resetAudio);
+  dartboardAudio.pause();
 }
 
 function fail(title, message) {
@@ -44,13 +54,47 @@ function fail(title, message) {
   $('#retry').focus();
 }
 
-function playRecording() {
-  audio.currentTime = 0;
-  audio.volume = 1;
-  const played = audio.play();
-  if (played) played.catch(() => {
-    if (active === 'cello') status('The bard’s recording', 'Tap Play the bard to hear the recording.', true);
-  });
+function resetAudio(recording) {
+  audioGenerations.set(recording, (audioGenerations.get(recording) || 0) + 1);
+  recording.pause();
+  recording.currentTime = 0;
+  recording.muted = false;
+}
+
+function primeAudio(recording) {
+  // Try to unlock each element during the camera-start tap. Safari may
+  // still block autoplay, so each recording also has a visible play button.
+  const generation = (audioGenerations.get(recording) || 0) + 1;
+  audioGenerations.set(recording, generation);
+  recording.muted = true;
+  try {
+    Promise.resolve(recording.play()).then(() => {
+      if (audioGenerations.get(recording) !== generation) return;
+      recording.pause();
+      recording.currentTime = 0;
+      recording.muted = false;
+    }, () => {
+      if (audioGenerations.get(recording) === generation) recording.muted = false;
+    });
+  } catch (_) {
+    recording.muted = false;
+  }
+}
+
+function playRecording(recording, name) {
+  runeRecordings.filter(item => item !== recording).forEach(resetAudio);
+  resetAudio(recording);
+  const generation = audioGenerations.get(recording);
+  const onFailure = () => {
+    if (phase !== 'running' || active !== name || audioGenerations.get(recording) !== generation) return;
+    if (name === 'cello') status('The bard’s recording', 'Tap Play the bard to hear the recording.', true);
+    else if (name === 'noticeboard') status('A bard’s lyre', `${STORY.noticeboard} Tap Play the lyre clue to listen.`, true);
+    else status('The final spell', `${STORY.final} Tap Play birthday message to listen.`, true);
+  };
+  try {
+    const played = recording.play();
+    if (played) played.catch(onFailure);
+  } catch (_) { onFailure(); }
 }
 
 scene.addEventListener('arReady', () => {
@@ -72,9 +116,19 @@ for (const [name, item] of Object.entries(targets)) {
     next.hidden = !item.href;
     if (item.href) { next.href = item.href; next.textContent = item.label; }
     playBard.hidden = name !== 'cello';
+    playBirthday.hidden = name !== 'chest';
+    playNoticeboard.hidden = name !== 'noticeboard';
+    if (name === 'noticeboard' && !noticeboardPlayed) {
+      noticeboardPlayed = true;
+      playRecording(noticeboardAudio, 'noticeboard');
+    }
     if (name === 'cello' && !celloPlayed) {
       celloPlayed = true;
-      playRecording();
+      playRecording(audio, 'cello');
+    }
+    if (name === 'chest' && !birthdayPlayed) {
+      birthdayPlayed = true;
+      playRecording(birthdayAudio, 'chest');
     }
   });
   element.addEventListener('targetLost', () => {
@@ -82,11 +136,15 @@ for (const [name, item] of Object.entries(targets)) {
     active = null;
     next.hidden = true;
     playBard.hidden = true;
+    playBirthday.hidden = true;
+    playNoticeboard.hidden = true;
     status('Find the rune again', 'Move slowly and bring the whole illustration back into view.');
   });
 }
 
-playBard.addEventListener('click', playRecording);
+playBard.addEventListener('click', () => playRecording(audio, 'cello'));
+playBirthday.addEventListener('click', () => playRecording(birthdayAudio, 'chest'));
+playNoticeboard.addEventListener('click', () => playRecording(noticeboardAudio, 'noticeboard'));
 next.addEventListener('click', stopCamera);
 $('#retry').addEventListener('click', () => location.reload());
 $('#exit').addEventListener('click', () => { stopCamera(); location.reload(); });
@@ -101,11 +159,10 @@ window.addEventListener('unhandledrejection', event => {
 
 start.addEventListener('click', () => {
   if (phase !== 'ready') return;
-  // Unlock this same audio element during the tap. Safari can still block a
-  // later automatic play, so the visible replay button is always available.
-  audio.volume = 0;
-  const priming = audio.play();
-  if (priming) priming.then(() => { audio.pause(); audio.currentTime = 0; audio.volume = 1; }).catch(() => { audio.volume = 1; });
+  dartboardAudio.pause();
+  primeAudio(audio);
+  primeAudio(birthdayAudio);
+  primeAudio(noticeboardAudio);
   phase = 'starting';
   $('#welcome').hidden = true;
   $('#camera-ui').hidden = false;

@@ -1,5 +1,5 @@
 import { SOLUTIONS, chooseWord, isFantasyWord, scoreGuess } from './game-core.mjs?v=2';
-import { STORY } from '../hunt/story.mjs?v=1';
+import { STORY } from '../hunt/story.mjs?v=3';
 
 const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
 const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-word-v1' : 'eye-of-nox-arcane-word-v1';
@@ -11,6 +11,7 @@ const keyboard = document.querySelector('#keyboard');
 const status = document.querySelector('#status');
 const newGameButton = document.querySelector('#new-game');
 const newGameLabel = document.querySelector('#new-game-label');
+const rewardAudio = document.querySelector('#hunt-reward-audio');
 const keyButtons = new Map();
 const cells = [];
 const priority = { absent: 1, present: 2, correct: 3 };
@@ -169,6 +170,7 @@ function render() {
 function pressKey(key) {
   if (!game || isFinished()) return;
   let fantasyGuess = false;
+  let wonHunt = false;
   if (key === 'BACKSPACE') {
     game.draft = game.draft.slice(0, -1);
   } else if (key === 'ENTER') {
@@ -181,6 +183,7 @@ function pressKey(key) {
       return;
     }
     fantasyGuess = isFantasyWord(game.draft);
+    wonHunt = HUNT && game.draft === game.answer;
     clearFlourish();
     game.guesses.push(game.draft);
     game.draft = '';
@@ -190,6 +193,18 @@ function pressKey(key) {
     return;
   }
   render();
+  if (wonHunt && !document.hidden) {
+    // This is still inside the Enter tap/key event, allowing iPhone playback.
+    // If autoplay is blocked, the visible audio controls remain available.
+    try {
+      const attempt = rewardAudio.play();
+      if (attempt) attempt.catch(() => {});
+    } catch (_) { /* Use the audio controls to play the clue. */ }
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('#hunt-reward').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    const title = document.querySelector('#hunt-reward-title');
+    try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); }
+  }
   showStatus(normalStatus() + (fantasyGuess ? ' ✦ Fantasy word!' : ''));
   saveGame();
   if (fantasyGuess) celebrateFantasy(game.guesses.length - 1);
@@ -198,6 +213,8 @@ function pressKey(key) {
 function newGame() {
   if (!game) return;
   if (!isFinished() && (game.guesses.length || game.draft) && !window.confirm('Start a new word? Your current guesses will be cleared.')) return;
+  rewardAudio.pause();
+  rewardAudio.currentTime = 0;
   clearFlourish();
   game = { answer: HUNT ? 'CRYPT' : chooseWord(game.answer), guesses: [], draft: '' };
   render();
@@ -207,7 +224,7 @@ function newGame() {
 
 document.addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-  if (event.target.closest('a, summary') || event.target.closest('.rules')) return;
+  if (event.target.closest('a, summary, audio') || event.target.closest('.rules')) return;
   if (event.key === 'Enter' && event.target.closest('button')) return;
   const key = event.key === 'Backspace' ? 'BACKSPACE' : event.key === 'Enter' ? 'ENTER' : event.key.toUpperCase();
   if (/^[A-Z]$/.test(key) || key === 'ENTER' || key === 'BACKSPACE') {
@@ -219,6 +236,7 @@ newGameButton.addEventListener('click', (event) => {
   newGame();
   if (event.detail) newGameButton.blur();
 });
+window.addEventListener('pagehide', () => rewardAudio.pause());
 buildBoard();
 buildKeyboard();
 if (HUNT) {
