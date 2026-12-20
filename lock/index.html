@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17101f">
+  <meta name="description" content="Use Nox’s Arcana to discover the order of four enchanted gems.">
+  <title>The Arcane Lock · The Eye of Nox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg class="gem-definitions" aria-hidden="true" focusable="false">
+    <symbol id="gem-amethyst" viewBox="0 0 48 56">
+      <path d="M24 3 43 19 24 52 5 19Z" fill="#9660bd" stroke="#e5c2ef" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M24 3v49L5 19Z" fill="#b984d6"/><path d="M24 3 43 19H5Z" fill="#d5ade5"/>
+      <path d="M5 19h38M15 19 24 3l9 16-9 33Z" fill="none" stroke="#f5def8" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="gem-ruby" viewBox="0 0 48 56">
+      <path d="M13 5h22l9 13-7 26-13 8-13-8-7-26Z" fill="#a94457" stroke="#f1bec5" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M13 5h22l9 13H4Z" fill="#e28d94"/><path d="M4 18h20v34L11 44Z" fill="#cc6675"/>
+      <path d="M4 18h40M13 5l6 13 5 34 5-34 6-13" fill="none" stroke="#ffe1df" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="gem-emerald" viewBox="0 0 48 56">
+      <path d="M12 5h24l8 8v30l-8 8H12l-8-8V13Z" fill="#3f8a71" stroke="#bfe6d1" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 5h24l8 8H4Z" fill="#93d0ad"/><path d="M4 13h20v38H12l-8-8Z" fill="#65ac8c"/>
+      <path d="M4 13h40v30H4M12 5l5 8v30l-5 8M36 5l-5 8v30l5 8M17 13h14v30H17Z" fill="none" stroke="#def5df" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="gem-sapphire" viewBox="0 0 48 56">
+      <path d="M24 3 43 16l-6 25-13 12-13-12-6-25Z" fill="#426ea3" stroke="#bdd8f4" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M24 3 43 16H5Z" fill="#8fb7df"/><path d="M5 16h19v37L11 41Z" fill="#6696c6"/>
+      <path d="M5 16h38M15 16 24 3l9 13-9 37Z" fill="none" stroke="#e0efff" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main class="game-shell">
+    <header class="masthead">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> THE EYE OF NOX</a>
+      <span class="masthead-star" aria-hidden="true">✦</span>
+      <span class="chapter">AN ARCANA PUZZLE</span>
+    </header>
+
+    <section class="introduction" aria-labelledby="game-title">
+      <div class="sigil" aria-hidden="true">✧</div>
+      <p class="eyebrow">A TRIAL OF ARCANA</p>
+      <h1 id="game-title">The Arcane <i>Lock</i></h1>
+      <p class="subtitle">Can Nox unravel the ancient seal?</p>
+    </section>
+
+    <section class="rules-card" aria-labelledby="rules-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> THE SEAL’S CHALLENGE</p>
+      <h2 id="rules-title">Four gems. Six attempts.</h2>
+      <p>Nox must use her Arcana to place each gem once and uncover their secret order. After each attempt the seal reveals:</p>
+      <div class="feedback-legend">
+        <span><i class="legend-mark in-place" aria-hidden="true">✦</i><span><strong>In place</strong><small>Right gem, right position</small></span></span>
+        <span><i class="legend-mark elsewhere" aria-hidden="true">◇</i><span><strong>Elsewhere</strong><small>Right gem, wrong position</small></span></span>
+      </div>
+      <p class="rules-note">Every gem is used once, so the two numbers always add up to four.</p>
+    </section>
+
+    <section class="workbench" aria-labelledby="workbench-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR COMBINATION</p><h2 id="workbench-title">Arrange the gems</h2></div><span class="heading-star" aria-hidden="true">✧</span></div>
+      <p class="instructions">Tap the gems in order. Tap a selected gem again to remove it.</p>
+      <ol class="selection" aria-label="Current gem order">
+        <li class="selection-slot"><span class="slot-number" aria-hidden="true">01</span><span id="slot-gem-0" class="slot-gem" aria-hidden="true"></span><span id="slot-name-0">Empty</span></li>
+        <li class="selection-slot"><span class="slot-number" aria-hidden="true">02</span><span id="slot-gem-1" class="slot-gem" aria-hidden="true"></span><span id="slot-name-1">Empty</span></li>
+        <li class="selection-slot"><span class="slot-number" aria-hidden="true">03</span><span id="slot-gem-2" class="slot-gem" aria-hidden="true"></span><span id="slot-name-2">Empty</span></li>
+        <li class="selection-slot"><span class="slot-number" aria-hidden="true">04</span><span id="slot-gem-3" class="slot-gem" aria-hidden="true"></span><span id="slot-name-3">Empty</span></li>
+      </ol>
+      <div class="gem-choices" role="group" aria-label="Available gems">
+        <button class="gem-choice" data-gem="amethyst" type="button" aria-pressed="false"><svg class="gem-icon" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><use href="#gem-amethyst"/></svg><span class="gem-name">Amethyst</span><span class="gem-order" aria-hidden="true" hidden></span></button>
+        <button class="gem-choice" data-gem="ruby" type="button" aria-pressed="false"><svg class="gem-icon" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><use href="#gem-ruby"/></svg><span class="gem-name">Ruby</span><span class="gem-order" aria-hidden="true" hidden></span></button>
+        <button class="gem-choice" data-gem="emerald" type="button" aria-pressed="false"><svg class="gem-icon" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><use href="#gem-emerald"/></svg><span class="gem-name">Emerald</span><span class="gem-order" aria-hidden="true" hidden></span></button>
+        <button class="gem-choice" data-gem="sapphire" type="button" aria-pressed="false"><svg class="gem-icon" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><use href="#gem-sapphire"/></svg><span class="gem-name">Sapphire</span><span class="gem-order" aria-hidden="true" hidden></span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Choose each gem once, then test the seal.</p>
+      <div class="actions">
+        <button id="submit" class="primary-button" type="button" disabled><span aria-hidden="true">✦</span> <span id="submit-label">Test the seal</span></button>
+        <button id="clear" class="clear-button" type="button" disabled>Clear</button>
+      </div>
+      <button id="new-lock" class="new-lock" type="button">Start a new lock</button>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-title">
+      <div class="section-heading"><div><p class="eyebrow">THE SEAL’S ANSWERS</p><h2 id="history-title">Read the runes</h2></div><span id="attempt-count" class="attempt-count">0 / 6</span></div>
+      <ol id="history" class="history" aria-label="Six attempts"></ol>
+    </section>
+
+    <section id="seal-stage" class="seal-stage" aria-labelledby="seal-title">
+      <div id="seal" class="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100" focusable="false">
+          <g class="seal-ring"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="38"/><path d="M50 4v7M50 89v7M4 50h7M89 50h7M18 18l5 5M77 77l5 5M82 18l-5 5M23 77l-5 5"/></g>
+          <g class="seal-core"><rect x="31" y="43" width="38" height="30" rx="5"/><path class="shackle-closed" d="M39 43V33a11 11 0 0 1 22 0v10"/><path class="shackle-open" d="M39 43V32a11 11 0 0 1 22 0" transform="rotate(-32 39 43)"/><circle cx="50" cy="55" r="3"/><path d="M50 58v7"/></g>
+        </svg>
+      </div>
+      <div class="seal-copy"><p class="eyebrow">THE ANCIENT SEAL</p><h2 id="seal-title">The lock is waiting</h2><p id="seal-description">The right order will awaken its magic.</p></div>
+    </section>
+
+    <section id="reward" class="reward" aria-labelledby="reward-title" hidden>
+      <div class="reward-star" aria-hidden="true">✦</div>
+      <p class="eyebrow">THE SEAL IS BROKEN</p>
+      <h2 id="reward-title" tabindex="-1">A message appears</h2>
+      <p id="reward-text" class="reward-text"></p>
+      <p id="placeholder-note" class="placeholder-note" hidden>Placeholder — the real location clue can be added later.</p>
+    </section>
+    <p class="privacy">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>
+  </main>
+  <noscript><p class="no-script">This puzzle needs JavaScript to play. Please enable it and reload the page.</p></noscript>
+</body>
+</html>

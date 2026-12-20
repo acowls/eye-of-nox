@@ -2,6 +2,12 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## The Arcane Lock
+
+The [gem-order puzzle](https://acowls.github.io/eye-of-nox/lock/) gives Nox six attempts to discover a randomly selected order of four distinct gems. Each gem is used once. After a guess, the seal reports how many gems are in the correct position and how many belong elsewhere; because all four gems are always used, those counts add up to four. The current puzzle is saved on the device when browser storage is available. **Start a new lock** chooses a different order.
+
+Opening the lock currently reveals a **placeholder**, not a location clue. Replace `REVEALED_CLUE` in `lock/clue.mjs` and set `IS_PLACEHOLDER` to `false` when the real clue is ready. When publishing a new clue, add or increment version queries on the clue import in `lock/app.mjs` and the app script in `lock/index.html`, so browsers do not keep the cached placeholder. The puzzle runs entirely in the browser, so the order and clue are not secure secrets. Run the exhaustive scoring checks with `node --test tests/lock.test.mjs`.
+
 ## The Bard’s Enchanted Strings
 
 The [musical puzzle](https://acowls.github.io/eye-of-nox/bard/) listens for a three-note melody and lights one rune for each correct note. Tap **Start listening** and allow microphone access, then play **one note at a time**, letting each ring until it is recognised and damping the string before the next. Chords are not supported. There is an optional hint on the page.
