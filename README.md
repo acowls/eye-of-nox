@@ -2,6 +2,12 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## The Alchemist’s Trial
+
+The [ingredient-order puzzle](https://acowls.github.io/eye-of-nox/alchemist/) uses the alchemist’s three notes to work out the order of four ingredients. The player may change the order before brewing; the game gives no correctness hints for individual selections. A correct brew bubbles and reveals a message. Reduced-motion preferences skip the animation. Progress is saved on the device when local storage is available.
+
+The revealed message is **currently a placeholder**, not a treasure-hunt clue. Replace `REVEALED_CLUE` in `alchemist/clue.mjs` with the real wording and set `IS_PLACEHOLDER` to `false` when it is ready. Run the puzzle logic checks with `node --test tests/alchemist.test.mjs`.
+
 ## The Arcane Word
 
 The [D&D-inspired word game](https://acowls.github.io/eye-of-nox/wordle/) is a replayable, five-letter puzzle with six guesses. New answers are chosen from the agreed list of 250 fantasy and D&D words; any valid five-letter dictionary word can still be guessed. Guessing a word from the fantasy list triggers a magical flourish, even if it isn't the answer. Reduced-motion preferences keep the text acknowledgement without the animation. Existing games with an older answer can finish; the next game uses the new list.
