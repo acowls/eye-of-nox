@@ -2,6 +2,18 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## Isla’s birthday rune
+
+There is also a **separate** birthday experience at <https://acowls.github.io/eye-of-nox/birthday/>. The original rune, its crystal and its QR code are unchanged.
+
+1. Print [`birthday/print/nox-rune-a4.pdf`](birthday/print/nox-rune-a4.pdf) on A4 at **100% / actual size**. The square is approximately 150 mm on each side.
+2. Scan [`birthday/print/launch-qr.png`](birthday/print/launch-qr.png) separately from the printed illustration and open the page in iPhone Safari.
+3. Allow the camera and point it at the entire **birthday rune**. The supplied full-body halfling artwork appears above an inscribed disc. “Happy Birthday Isla” is arranged around the lower edge. Move slowly and keep the illustration in view.
+
+The character is a **flat transparent image** that faces the camera, not a 3D model. The disc has 3D depth and gently floats; reduced-motion settings stop the floating. For a tracking-only test, open the birthday URL with `?mode=shape`. Both the artwork and inscription are published as part of the public site. Real iPhone and printed-paper testing remain necessary.
+
+`scripts/make-birthday-art.py` draws the birthday rune, print sheet and disc texture using Pillow. If you change the rune, recompile `birthday/assets/nox-target.mind` from that exact PNG and print a new sheet. It does not change the original target or the supplied character image.
+
 ## Start here
 
 1. Print [`print/nox-rune-a4.pdf`](print/nox-rune-a4.pdf) on **A4 at 100% / actual size**. The square illustration should measure approximately **150 × 150 mm**. Place it flat in good light, without glare. Do not crop it or print a different image.

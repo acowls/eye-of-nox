@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17101f">
+  <meta name="description" content="A birthday spell from the Eye of Nox.">
+  <title>A Spell for Isla</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="./billboard.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="ar-view" aria-hidden="true">
+    <a-scene embedded
+      mindar-image="imageTargetSrc: ./assets/nox-target.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no"
+      color-space="sRGB"
+      renderer="colorManagement: true; physicallyCorrectLights: true; alpha: true; antialias: true"
+      vr-mode-ui="enabled: false" ar-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-assets timeout="15000">
+        <img id="warlock-image" src="./assets/warlock.png" alt="">
+        <img id="disc-image" src="./assets/birthday-disc.png" alt="">
+      </a-assets>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity light="type: ambient; intensity: 1.4"></a-entity>
+      <a-entity light="type: directional; intensity: 1.5" position="1 2 3"></a-entity>
+      <a-entity id="target" mindar-image-target="targetIndex: 0">
+        <!-- Target XY is the sheet. Z is height above the sheet. -->
+        <a-entity id="birthday-object" position="0 0 0.06"
+          animation__hover="property: position; from: 0 0 0.06; to: 0 0 0.09; dur: 2200; easing: easeInOutSine; dir: alternate; loop: true">
+          <a-cylinder id="disc-base" radius="0.37" height="0.055" rotation="90 0 0"
+            material="color: #382544; emissive: #261039; emissiveIntensity: 0.35; metalness: 0.25; roughness: 0.45"></a-cylinder>
+          <a-plane id="disc-top" width="0.76" height="0.76" position="0 0 0.029"
+            material="shader: flat; src: #disc-image; transparent: true; alphaTest: 0.02; side: double"></a-plane>
+          <!-- This is a 2D image, kept upright and facing the camera, not a 3D model. -->
+          <a-entity id="warlock-pivot" position="0 0 0.03" face-camera>
+            <a-plane id="warlock" position="0 0.45 0" width="0.5505" height="0.9" render-in-front
+              material="shader: flat; src: #warlock-image; transparent: true; alphaTest: 0.02; depthTest: false; depthWrite: false; side: double"></a-plane>
+          </a-entity>
+        </a-entity>
+        <a-box id="test-shape" visible="false" position="0 0 0.18" width="0.36" height="0.36" depth="0.36" color="#ad72eb"></a-box>
+      </a-entity>
+    </a-scene>
+  </div>
+
+  <main id="welcome" class="welcome">
+    <div class="welcome-inner">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> A LITTLE MAGIC AWAITS <span aria-hidden="true">✦</span></p>
+      <div class="illustration-wrap" aria-hidden="true">
+        <div class="illustration-ring"><img src="./assets/nox-rune.png" alt=""></div>
+        <span class="sparkle sparkle-one">✧</span><span class="sparkle sparkle-two">✦</span>
+      </div>
+      <h1>A spell <i>for</i> Isla</h1>
+      <p class="intro">A little birthday magic awaits.</p>
+      <div class="divider" aria-hidden="true"><span>✧</span></div>
+      <p class="instructions">Find the birthday rune, then point your camera at the whole illustration to reveal its magic.</p>
+      <button id="start" class="primary-button" type="button" disabled>Preparing the magic…</button>
+      <p class="camera-note">Camera access is needed. Your camera stays on your device.</p>
+      <p class="help-link">Having trouble? <a href="#help">A little help</a></p>
+      <div id="help" class="help-copy">Use Safari on an iPhone, allow the camera, and hold the whole birthday rune in view. Good light helps.</div>
+    </div>
+  </main>
+
+  <section id="camera-ui" class="camera-ui" hidden aria-label="Camera view">
+    <header class="camera-header">
+      <span class="camera-brand"><span aria-hidden="true">✦</span> THE EYE OF NOX</span>
+      <button id="exit" class="exit-button" type="button" aria-label="Exit camera">✕</button>
+    </header>
+    <div id="viewfinder" class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span><b>✧</b></div>
+    <div class="camera-footer">
+      <div class="status-card" role="status" aria-live="polite">
+        <span id="status-icon" class="status-icon" aria-hidden="true">✧</span>
+        <div><strong id="status-title">Opening the eye…</strong><p id="status-text">Allow camera access if asked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="error-overlay" class="modal-overlay" hidden>
+    <section class="error-card" role="alertdialog" aria-modal="true" aria-labelledby="error-title" aria-describedby="error-text">
+      <div class="clue-ornament" aria-hidden="true">✧</div>
+      <h2 id="error-title">The eye couldn't open</h2>
+      <p id="error-text"></p>
+      <button id="retry" class="primary-button" type="button">Try again</button>
+    </section>
+  </div>
+  <noscript><div class="no-script">This experience needs JavaScript and camera access. Please enable JavaScript and reopen this page in Safari.</div></noscript>
+</body>
+</html>
