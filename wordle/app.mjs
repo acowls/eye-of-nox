@@ -1,0 +1,196 @@
+import { SOLUTIONS, chooseWord, scoreGuess } from './game-core.mjs';
+
+const STORAGE_KEY = 'eye-of-nox-arcane-word-v1';
+const board = document.querySelector('#board');
+const keyboard = document.querySelector('#keyboard');
+const status = document.querySelector('#status');
+const newGameButton = document.querySelector('#new-game');
+const newGameLabel = document.querySelector('#new-game-label');
+const keyButtons = new Map();
+const cells = [];
+const priority = { absent: 1, present: 2, correct: 3 };
+const description = { absent: 'no match left', present: 'in the word, another place', correct: 'correct place' };
+let allowedWords;
+let game;
+
+function buildBoard() {
+  for (let row = 0; row < 6; row += 1) {
+    const rowElement = document.createElement('div');
+    rowElement.className = 'board-row';
+    rowElement.setAttribute('role', 'row');
+    const rowCells = [];
+    for (let column = 0; column < 5; column += 1) {
+      const cell = document.createElement('div');
+      cell.className = 'tile';
+      cell.setAttribute('role', 'gridcell');
+      cell.setAttribute('aria-label', `Attempt ${row + 1}, letter ${column + 1}, empty`);
+      rowElement.appendChild(cell);
+      rowCells.push(cell);
+    }
+    board.appendChild(rowElement);
+    cells.push(rowCells);
+  }
+}
+
+function buildKeyboard() {
+  const rows = [Array.from('QWERTYUIOP'), Array.from('ASDFGHJKL'), ['ENTER', ...'ZXCVBNM', 'BACKSPACE']];
+  rows.forEach((keys) => {
+    const row = document.createElement('div');
+    row.className = 'keyboard-row';
+    keys.forEach((key) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'key' + (key.length > 1 ? ' key-wide' : '');
+      button.dataset.key = key;
+      button.disabled = true;
+      button.textContent = key === 'BACKSPACE' ? '⌫' : key === 'ENTER' ? 'Enter' : key;
+      button.setAttribute('aria-label', key === 'BACKSPACE' ? 'Delete last letter' : key === 'ENTER' ? 'Submit guess' : `Letter ${key}`);
+      button.addEventListener('click', (event) => {
+        pressKey(key);
+        // A pointer/tap should not leave focus on a letter key and cause the
+        // next physical Enter press to activate that letter instead of submit.
+        if (event.detail) button.blur();
+      });
+      row.appendChild(button);
+      keyButtons.set(key, button);
+    });
+    keyboard.appendChild(row);
+  });
+}
+
+function isFinished() {
+  return game.guesses.includes(game.answer) || game.guesses.length >= 6;
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(game));
+  } catch (_) {
+    // Private browsing or storage restrictions shouldn't prevent playing.
+  }
+}
+
+function restoreGame() {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!value || !SOLUTIONS.includes(value.answer) || !Array.isArray(value.guesses) || value.guesses.length > 6 ||
+        typeof value.draft !== 'string' || !/^[A-Z]{0,5}$/.test(value.draft) ||
+        value.guesses.some((word) => typeof word !== 'string' || !/^[A-Z]{5}$/.test(word) || !allowedWords.has(word))) return null;
+    const winningIndex = value.guesses.indexOf(value.answer);
+    if ((winningIndex !== -1 && winningIndex !== value.guesses.length - 1) ||
+        ((winningIndex !== -1 || value.guesses.length === 6) && value.draft)) return null;
+    return { answer: value.answer, guesses: value.guesses, draft: value.draft };
+  } catch (_) {
+    return null;
+  }
+}
+
+function showStatus(message, error = false) {
+  status.textContent = message;
+  status.classList.toggle('is-error', error);
+}
+
+function normalStatus() {
+  if (game.guesses.includes(game.answer)) return `You found ${game.answer}! The spell is complete.`;
+  if (game.guesses.length === 6) return `The word was ${game.answer}. Try another spell!`;
+  if (game.guesses.length) return `${game.guesses.length} of 6 guesses used. Keep going!`;
+  return 'All answers are fantasy or D&D words.';
+}
+
+function render() {
+  const best = Object.create(null);
+  for (let row = 0; row < 6; row += 1) {
+    const submitted = row < game.guesses.length;
+    const letters = submitted ? game.guesses[row] : row === game.guesses.length && !isFinished() ? game.draft : '';
+    const marks = submitted ? scoreGuess(game.answer, letters) : [];
+    for (let column = 0; column < 5; column += 1) {
+      const cell = cells[row][column];
+      const letter = letters[column] || '';
+      const mark = marks[column];
+      cell.textContent = letter;
+      cell.className = `tile${letter ? ' filled' : ''}${mark ? ` ${mark}` : ''}`;
+      const state = mark ? description[mark] : letter ? 'not submitted' : 'empty';
+      cell.setAttribute('aria-label', `Attempt ${row + 1}, letter ${column + 1}, ${letter ? `${letter}, ` : ''}${state}`);
+      if (mark && (!best[letter] || priority[mark] > priority[best[letter]])) best[letter] = mark;
+    }
+  }
+  for (const [key, button] of keyButtons) {
+    const mark = best[key];
+    button.className = `key${key.length > 1 ? ' key-wide' : ''}${mark ? ` ${mark}` : ''}`;
+    button.disabled = isFinished();
+    if (key.length === 1) button.setAttribute('aria-label', `Letter ${key}${mark ? `, ${description[mark]}` : ''}`);
+  }
+  newGameButton.disabled = false;
+  newGameLabel.textContent = isFinished() ? 'Play again' : 'New word';
+}
+
+function pressKey(key) {
+  if (!game || isFinished()) return;
+  if (key === 'BACKSPACE') {
+    game.draft = game.draft.slice(0, -1);
+  } else if (key === 'ENTER') {
+    if (game.draft.length !== 5) {
+      showStatus('A guess needs five letters.', true);
+      return;
+    }
+    if (!allowedWords.has(game.draft)) {
+      showStatus('That word isn’t in the spellbook. Try another.', true);
+      return;
+    }
+    game.guesses.push(game.draft);
+    game.draft = '';
+  } else if (/^[A-Z]$/.test(key) && game.draft.length < 5) {
+    game.draft += key;
+  } else {
+    return;
+  }
+  render();
+  showStatus(normalStatus());
+  saveGame();
+}
+
+function newGame() {
+  if (!game) return;
+  if (!isFinished() && (game.guesses.length || game.draft) && !window.confirm('Start a new word? Your current guesses will be cleared.')) return;
+  game = { answer: chooseWord(game.answer), guesses: [], draft: '' };
+  render();
+  showStatus(normalStatus());
+  saveGame();
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+  if (event.target.closest('a, summary') || event.target.closest('.rules')) return;
+  if (event.key === 'Enter' && event.target.closest('button')) return;
+  const key = event.key === 'Backspace' ? 'BACKSPACE' : event.key === 'Enter' ? 'ENTER' : event.key.toUpperCase();
+  if (/^[A-Z]$/.test(key) || key === 'ENTER' || key === 'BACKSPACE') {
+    event.preventDefault();
+    pressKey(key);
+  }
+});
+newGameButton.addEventListener('click', (event) => {
+  newGame();
+  if (event.detail) newGameButton.blur();
+});
+buildBoard();
+buildKeyboard();
+
+async function start() {
+  try {
+    const response = await fetch('./allowed-words.txt');
+    if (!response.ok) throw new Error(`Dictionary returned ${response.status}`);
+    const text = await response.text();
+    const entries = text.split(/\s+/).filter((word) => /^[A-Z]{5}$/.test(word));
+    if (entries.length < 5000) throw new Error('Dictionary is missing or incomplete');
+    allowedWords = new Set([...entries, ...SOLUTIONS]);
+    game = restoreGame() || { answer: chooseWord(), guesses: [], draft: '' };
+    render();
+    showStatus(normalStatus());
+    saveGame();
+  } catch (error) {
+    console.error('Word list failed to load:', error);
+    showStatus('The spellbook couldn’t load. Check your connection and reload.', true);
+  }
+}
+
+start();

@@ -2,6 +2,14 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## The Arcane Word
+
+The [D&D-inspired word game](https://acowls.github.io/eye-of-nox/wordle/) is a replayable, five-letter puzzle with six guesses. Its answers are curated fantasy and D&D words. It also has a link from the main page, so the existing main QR gives access to it. The game needs no camera, account or backend; its current game is saved in the browser when local storage is available. Selecting **New word** starts another puzzle.
+
+The permitted guesses use the five-letter subset of the public-domain [ENABLE word list](https://github.com/brokensandals/wordlists/blob/456e3754f23ff60e6b23873454b403a11b944afc/lists/enable1.txt). The subset is stored in `wordle/allowed-words.txt`, so the game does not depend on an external dictionary service. Rebuild it, if needed, with `python3 scripts/build-word-list.py`. The themed answer list is in `wordle/game-core.mjs`.
+
+Run the word-game logic checks with `node --test tests/wordle.test.mjs`. The result colours also carry different symbols and accessible labels.
+
 ## Isla’s birthday rune
 
 There is also a **separate** birthday experience at <https://acowls.github.io/eye-of-nox/birthday/>. The original rune, its crystal and its QR code are unchanged.

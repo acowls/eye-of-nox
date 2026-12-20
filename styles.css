@@ -34,6 +34,12 @@ h1 i { color: #cba9cb; font-size: .72em; font-weight: 400; }
 .primary-button:active { transform: scale(.99); }
 .primary-button:disabled { opacity: .6; cursor: wait; }
 .camera-note { max-width: 300px; margin: 16px auto 0; color: #b9a7b6; font-size: 12px; line-height: 1.5; }
+.side-quest-link { display: flex; align-items: center; gap: 12px; min-height: 56px; margin: 20px auto 0; padding: 10px 14px; border: 1px solid #775f77; border-radius: 5px; background: #38263d99; color: #f4e6ef; text-align: left; text-decoration: none; }
+.side-quest-mark { color: #dcb3d9; font-size: 25px; }
+.side-quest-link small, .side-quest-link strong { display: block; }
+.side-quest-link small { margin-bottom: 3px; color: #bfa5b8; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.side-quest-link strong { font-family: Baskerville, Georgia, serif; font-size: 16px; font-weight: 400; }
+.side-quest-arrow { margin-left: auto; color: #d2b3ca; font-size: 18px; }
 .help-link { margin: 24px 0 0; color: #a894a7; font-size: 12px; }
 a { color: #ebd6e4; text-underline-offset: 3px; }
 .help-copy { display: none; margin: 18px auto 0; padding: 14px; border: 1px solid #6a5369; color: #e1d0dc; font-size: 13px; line-height: 1.55; }

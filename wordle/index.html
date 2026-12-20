@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17101f">
+  <meta name="description" content="A D&D-inspired five-letter word game from the Eye of Nox.">
+  <title>The Arcane Word · The Eye of Nox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="masthead">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> THE EYE OF NOX</a>
+      <span class="masthead-star" aria-hidden="true">✦</span>
+      <span class="chapter">A WORD PUZZLE</span>
+    </header>
+
+    <section class="introduction" aria-labelledby="game-title">
+      <div class="sigil" aria-hidden="true"><span>✧</span></div>
+      <p class="eyebrow">A LITTLE WORD MAGIC</p>
+      <h1 id="game-title">The Arcane <i>Word</i></h1>
+      <p class="subtitle">A secret word is waiting in the spellbook.</p>
+      <p class="game-meta"><span aria-hidden="true">✦</span> FIVE LETTERS <span>·</span> SIX GUESSES <span aria-hidden="true">✦</span></p>
+    </section>
+
+    <section class="puzzle" aria-label="Word puzzle">
+      <div id="status" class="status" role="status" aria-live="polite">Opening the spellbook…</div>
+      <div id="board" class="board" role="grid" aria-label="Six attempts, five letters each"></div>
+      <div class="legend" aria-label="Colour key">
+        <span><i class="legend-dot correct" aria-hidden="true">✦</i> Right place</span>
+        <span><i class="legend-dot present" aria-hidden="true">◆</i> Elsewhere</span>
+        <span><i class="legend-dot absent" aria-hidden="true">−</i> No match left</span>
+      </div>
+      <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+      <div class="actions">
+        <button id="new-game" class="new-game" type="button" disabled><span aria-hidden="true">✧</span> <span id="new-game-label">New word</span></button>
+        <details class="rules">
+          <summary>How to play</summary>
+          <p>Guess the five-letter fantasy or D&amp;D word in six tries. Enter a word, then tap <strong>Enter</strong>.</p>
+          <p><strong>Green</strong> means the letter is in the right place; <strong>gold</strong> means it’s in the word somewhere else; <strong>grey</strong> means there is no matching letter left. Repeated letters are counted individually.</p>
+          <p>Play as many times as you like. Your current game is saved on this device when possible.</p>
+        </details>
+      </div>
+      <p class="privacy">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>
+    </section>
+  </main>
+  <noscript><p class="no-script">This word game needs JavaScript to play. Please enable it and reload the page.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8eff1;
+  background: #17101f;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 13%, #453048 0%, #281b30 37%, #17101f 77%);
+}
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #e7c8f1; outline-offset: 3px; }
+button:disabled { cursor: default; }
+.game-shell { width: min(100%, 510px); margin: 0 auto; padding: max(15px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+.masthead { display: flex; align-items: center; gap: 9px; min-height: 30px; color: #ad96a8; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+.back-link { color: #d9c2cf; text-decoration: none; white-space: nowrap; }
+.back-link span { margin-right: 4px; font-size: 13px; }
+.masthead-star { flex: 1; color: #a2839c; text-align: center; }
+.chapter { white-space: nowrap; }
+.introduction { text-align: center; }
+.sigil { position: relative; display: grid; place-items: center; width: 42px; height: 42px; margin: 7px auto 8px; border: 1px solid #a47d9e; border-radius: 50%; box-shadow: 0 0 28px #bd77d032; color: #e1bfdd; font-size: 26px; line-height: 1; }
+.sigil::before { content: ""; position: absolute; inset: 4px; border: 1px solid #8f6b89; border-radius: 50%; }
+.eyebrow { margin: 0; color: #d0a9bd; font-size: 9px; font-weight: 750; letter-spacing: .2em; }
+h1 { margin: 7px 0 0; color: #fff6ec; font-family: Baskerville, "Palatino Linotype", Georgia, serif; font-size: clamp(35px, 10vw, 44px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
+h1 i { color: #d8b6d5; font-weight: 400; }
+.subtitle { margin: 8px 0 0; color: #d0b8c7; font-family: Baskerville, Georgia, serif; font-size: 15px; font-style: italic; }
+.game-meta { margin: 12px 0 0; color: #bba3b5; font-size: 9px; font-weight: 750; letter-spacing: .15em; }
+.game-meta span { margin: 0 5px; color: #b18caa; }
+.puzzle { text-align: center; }
+.status { display: grid; place-items: center; min-height: 34px; padding: 5px 2px; color: #d8c7d4; font-size: 12px; line-height: 1.35; }
+.status.is-error { color: #ffd7c7; }
+.board { display: grid; gap: 5px; width: min(78vw, 290px); margin: 0 auto; }
+.board-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #745c73; border-radius: 4px; background: #211725b8; color: #fffaf5; font-size: clamp(22px, 6vw, 29px); font-weight: 750; line-height: 1; text-transform: uppercase; }
+.tile.filled { border-color: #bea4b9; background: #3a293e; }
+.tile.correct, .key.correct { border-color: #8dc4a5; background: #386d5d; color: #fff; }
+.tile.present, .key.present { border-color: #ddbb79; background: #91703e; color: #fffaf0; }
+.tile.absent, .key.absent { border-color: #675967; background: #413742; color: #ded3dd; }
+.tile.correct::after, .tile.present::after, .tile.absent::after { position: absolute; top: 3px; right: 4px; font-size: 9px; opacity: .8; }
+.tile.correct::after { content: '✦'; }
+.tile.present::after { content: '◆'; }
+.tile.absent::after { content: '−'; }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; margin: 13px 0 12px; color: #d3c4cf; font-size: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.legend-dot { display: inline-grid; place-items: center; width: 11px; height: 11px; border: 1px solid; border-radius: 2px; color: #fff; font-size: 7px; font-style: normal; line-height: 1; }
+.legend-dot.correct { border-color: #8dc4a5; background: #386d5d; }
+.legend-dot.present { border-color: #ddbb79; background: #91703e; }
+.legend-dot.absent { border-color: #887584; background: #514451; }
+.keyboard { display: grid; gap: 5px; max-width: 445px; margin: 0 auto; }
+.keyboard-row { display: flex; gap: 4px; justify-content: center; }
+.keyboard-row:nth-child(2) { padding-inline: 4.5%; }
+.key { flex: 1 1 0; min-width: 0; min-height: 45px; padding: 0; border: 1px solid #785f78; border-radius: 4px; background: #4d3a50; color: #fcf3f8; font-size: clamp(11px, 3.2vw, 14px); font-weight: 750; }
+.key.key-wide { flex: 1.45 1 0; font-size: 11px; }
+.key:active:not(:disabled) { filter: brightness(1.25); }
+.key:disabled { opacity: 1; }
+.actions { display: flex; justify-content: center; align-items: flex-start; gap: 18px; margin: 17px auto 0; }
+.new-game { min-height: 40px; padding: 0 15px; border: 1px solid #b895af; border-radius: 4px; background: #e4d0dc; color: #302036; font-size: 12px; font-weight: 750; white-space: nowrap; }
+.new-game:disabled { opacity: .5; }
+.new-game span:first-child { margin-right: 3px; font-size: 17px; }
+.rules { position: relative; min-height: 40px; padding: 12px 0 0; color: #d8c1d1; text-align: left; font-size: 12px; }
+.rules summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.rules[open] { max-width: 235px; }
+.rules p { color: #d7c5d3; font-size: 12px; line-height: 1.55; }
+.privacy { margin: 17px 0 0; color: #a893a5; font-size: 11px; line-height: 1.5; }
+.privacy span { margin: 0 3px; color: #b891ad; }
+.no-script { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; margin: 0; padding: 30px; background: #17101f; color: #fff; text-align: center; }
+@media (max-width: 360px) { .game-shell { padding-inline: 12px; } .legend { gap: 6px 10px; font-size: 9px; } .key { min-height: 42px; } }
+@media (max-height: 720px) { .sigil { width: 34px; height: 34px; margin: 3px auto 5px; font-size: 22px; } .game-meta { margin-top: 8px; } .status { min-height: 29px; } .board { width: min(72vw, 265px); } .legend { margin: 9px 0; } .key { min-height: 41px; } .actions { margin-top: 11px; } }
+@media (prefers-reduced-motion: no-preference) { .tile, .key { transition: background-color .2s, border-color .2s; } }
