@@ -1,8 +1,10 @@
 import { detectPitch, frequencyToNote, isInRange } from './pitch-core.mjs';
 import { advanceSequence, StableNoteGate } from './sequence-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
+import { STORY } from '../hunt/story.mjs?v=1';
 
-const STORAGE_KEY = 'eye-of-nox-bard-v1';
+const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
+const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-bard-v1' : 'eye-of-nox-bard-v1';
 const FRAME_SIZE = 8192;
 const ANALYSIS_INTERVAL = 75;
 const MAX_NOTE_DEVIATION = 45;
@@ -179,8 +181,8 @@ function waitForResume(promise) {
 
 function showReward(focus = true) {
   reward.hidden = false;
-  $('#reward-text').textContent = REVEALED_CLUE;
-  $('#placeholder-note').hidden = !IS_PLACEHOLDER;
+  $('#reward-text').textContent = HUNT ? STORY.bard_reward : REVEALED_CLUE;
+  $('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
   if (focus) {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     reward.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
@@ -361,6 +363,12 @@ window.addEventListener('pagehide', () => {
   if (listeningState !== 'idle') stopListening('Microphone stopped while the page was away. Tap Start listening to continue.');
 });
 
+if (HUNT) {
+  $('.back-link').href = '../hunt/';
+  $('#verse-text').textContent = STORY.bard_verse;
+  $('#hunt-recording').hidden = false;
+  $('.hunt-return').hidden = false;
+}
 solved = restoreSolved();
 if (solved) {
   progress = 3;

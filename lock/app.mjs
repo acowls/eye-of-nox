@@ -1,7 +1,9 @@
 import { GEMS, chooseSecret, isValidSelection, scoreGuess, toggleGem } from './lock-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
+import { STORY } from '../hunt/story.mjs?v=1';
 
-const STORAGE_KEY = 'eye-of-nox-arcane-lock-v1';
+const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
+const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-lock-v1' : 'eye-of-nox-arcane-lock-v1';
 const names = new Map(GEMS.map(({ id, name }) => [id, name]));
 const buttons = [...document.querySelectorAll('[data-gem]')];
 const slots = Array.from({ length: 4 }, (_, index) => ({
@@ -194,8 +196,8 @@ function render() {
 function showReward(focus = true) {
   openingTimer = undefined;
   phase = 'solved';
-  document.querySelector('#reward-text').textContent = REVEALED_CLUE;
-  document.querySelector('#placeholder-note').hidden = !IS_PLACEHOLDER;
+  document.querySelector('#reward-text').textContent = HUNT ? STORY.lock_reward : REVEALED_CLUE;
+  document.querySelector('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
   render();
   showStatus('The seal is broken. A message appears.', 'success');
   saveState();
@@ -262,12 +264,16 @@ newLockButton.addEventListener('click', () => {
   saveState();
 });
 
+if (HUNT) {
+  document.querySelector('.back-link').href = '../hunt/';
+  document.querySelector('.hunt-return').hidden = false;
+}
 buildHistory();
 game = restoreState() || { secret: chooseSecret(), guesses: [], draft: [] };
 phase = phaseFromGame();
 if (phase === 'solved') {
-  document.querySelector('#reward-text').textContent = REVEALED_CLUE;
-  document.querySelector('#placeholder-note').hidden = !IS_PLACEHOLDER;
+  document.querySelector('#reward-text').textContent = HUNT ? STORY.lock_reward : REVEALED_CLUE;
+  document.querySelector('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
 }
 render();
 showStatus(normalStatus(), phase === 'solved' ? 'success' : phase === 'lost' ? 'error' : '');

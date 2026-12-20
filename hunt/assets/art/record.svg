@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+  <defs><radialGradient id="vinyl"><stop stop-color="#514459"/><stop offset=".55" stop-color="#231d2b"/><stop offset="1" stop-color="#0d0c14"/></radialGradient></defs>
+  <circle cx="350" cy="350" r="320" fill="url(#vinyl)" stroke="#c5a5c8" stroke-width="7"/>
+  <g fill="none" stroke="#746277" stroke-width="3" opacity=".7"><circle cx="350" cy="350" r="293"/><circle cx="350" cy="350" r="270"/><circle cx="350" cy="350" r="247"/><circle cx="350" cy="350" r="224"/></g>
+  <path d="M127 190A284 284 0 0 1 341 68" fill="none" stroke="#e8d7e8" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+  <circle cx="350" cy="350" r="183" fill="#d8bdca" stroke="#a982a8" stroke-width="6"/>
+  <circle cx="350" cy="350" r="164" fill="#49344f" stroke="#f0d8e8" stroke-width="3"/>
+  <g fill="#e6caa7"><path d="m252 263 6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/><path d="m462 294 5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><circle cx="274" cy="426" r="4"/><circle cx="435" cy="425" r="4"/></g>
+  <g stroke="#ead5df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M293 430q10-72 57-78 47 6 57 78Z" fill="#6d4e77"/>
+    <path d="M319 310q3-37 31-37t31 37q-3 34-31 39-28-5-31-39Z" fill="#d4ad9d"/>
+    <path d="M302 302q48-42 96 0l-14 9q-34-14-68 0Z" fill="#49344f"/>
+    <path d="M322 288 350 227l29 61" fill="#6d4e77"/>
+    <path d="M311 428v-55M389 428v-55" fill="none"/>
+    <path d="M335 380q15 14 30 0" fill="none" stroke="#d8b77d"/>
+  </g>
+  <circle cx="350" cy="350" r="8" fill="#f4e6dc" stroke="#38283e" stroke-width="3"/>
+  <text x="350" y="514" text-anchor="middle" fill="#f4e6dc" font-family="Georgia,serif" font-size="25" letter-spacing="5">THE BARD</text>
+</svg>

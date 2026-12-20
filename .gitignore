@@ -1,0 +1,4 @@
+# The organiser's source recordings are private until deliberately selected
+# and copied into the published hunt assets.
+/audio/incoming/*
+!/audio/incoming/.gitkeep

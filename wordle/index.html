@@ -8,7 +8,8 @@
   <title>The Arcane Word · The Eye of Nox</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css?v=3">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <link rel="stylesheet" href="../hunt/game.css?v=1">
+  <script type="module" src="./app.mjs?v=3"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -27,6 +28,7 @@
     </section>
 
     <section class="puzzle" aria-label="Word puzzle">
+      <details id="hunt-word-hint" class="hunt-word-hint" hidden><summary>Need a hint?</summary><p>A burial chamber beneath a church.</p></details>
       <div id="status" class="status" role="status" aria-live="polite">Opening the spellbook…</div>
       <div id="board" class="board" role="grid" aria-label="Six attempts, five letters each"></div>
       <div class="legend" aria-label="Colour key">
@@ -45,6 +47,11 @@
           <p>Play as many times as you like. Your current game is saved on this device when possible.</p>
         </details>
       </div>
+      <section id="hunt-reward" class="hunt-reward" aria-labelledby="hunt-reward-title" hidden>
+        <h2 id="hunt-reward-title">A message appears</h2>
+        <p id="hunt-reward-text"></p>
+        <a class="hunt-return" href="../hunt/">Return to the rune scanner</a>
+      </section>
       <p class="privacy">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>
     </section>
   </main>

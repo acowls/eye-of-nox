@@ -1,7 +1,9 @@
 import { INGREDIENTS, isCorrectOrder, isValidSelection, toggleIngredient } from './puzzle-core.mjs';
 import { IS_PLACEHOLDER, REVEALED_CLUE } from './clue.mjs';
+import { STORY } from '../hunt/story.mjs?v=1';
 
-const STORAGE_KEY = 'eye-of-nox-alchemist-v1';
+const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
+const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-alchemist-v1' : 'eye-of-nox-alchemist-v1';
 const names = new Map(INGREDIENTS.map(({ id, name }) => [id, name]));
 const buttons = [...document.querySelectorAll('[data-ingredient]')];
 const slots = Array.from({ length: 4 }, (_, index) => document.querySelector(`#slot-${index}`));
@@ -91,8 +93,8 @@ function render() {
 function showReward() {
   brewTimer = undefined;
   phase = 'solved';
-  document.querySelector('#reward-text').textContent = REVEALED_CLUE;
-  document.querySelector('#placeholder-note').hidden = !IS_PLACEHOLDER;
+  document.querySelector('#reward-text').textContent = HUNT ? STORY.alchemist_reward : REVEALED_CLUE;
+  document.querySelector('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
   render();
   showStatus('The potion reveals a message.', 'success');
   saveState();
@@ -151,10 +153,14 @@ clearButton.addEventListener('click', () => {
   saveState();
 });
 
+if (HUNT) {
+  document.querySelector('.back-link').href = '../hunt/';
+  document.querySelector('.hunt-return').hidden = false;
+}
 restoreState();
 if (phase === 'solved') {
-  document.querySelector('#reward-text').textContent = REVEALED_CLUE;
-  document.querySelector('#placeholder-note').hidden = !IS_PLACEHOLDER;
+  document.querySelector('#reward-text').textContent = HUNT ? STORY.alchemist_reward : REVEALED_CLUE;
+  document.querySelector('#placeholder-note').hidden = HUNT || !IS_PLACEHOLDER;
 }
 render();
 if (phase === 'solved') showStatus('The potion has revealed a message.', 'success');

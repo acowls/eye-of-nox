@@ -1,6 +1,8 @@
 import { SOLUTIONS, chooseWord, isFantasyWord, scoreGuess } from './game-core.mjs?v=2';
+import { STORY } from '../hunt/story.mjs?v=1';
 
-const STORAGE_KEY = 'eye-of-nox-arcane-word-v1';
+const HUNT = new URLSearchParams(location.search).get('hunt') === '1';
+const STORAGE_KEY = HUNT ? 'eye-of-nox-hunt-word-v1' : 'eye-of-nox-arcane-word-v1';
 // Keep existing saved games playable, but never choose these old answers for
 // a new game now that the answer pool is the agreed 250 words.
 const legacyAnswers = new Set(['ELDER', 'CROWN', 'EVOKE', 'LEAFY']);
@@ -77,7 +79,7 @@ function saveGame() {
 function restoreGame() {
   try {
     const value = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!value || (!isFantasyWord(value.answer) && !legacyAnswers.has(value.answer)) || !Array.isArray(value.guesses) || value.guesses.length > 6 ||
+    if (!value || (HUNT && value.answer !== 'CRYPT') || (!isFantasyWord(value.answer) && !legacyAnswers.has(value.answer)) || !Array.isArray(value.guesses) || value.guesses.length > 6 ||
         typeof value.draft !== 'string' || !/^[A-Z]{0,5}$/.test(value.draft) ||
         value.guesses.some((word) => typeof word !== 'string' || !/^[A-Z]{5}$/.test(word) || !allowedWords.has(word))) return null;
     const winningIndex = value.guesses.indexOf(value.answer);
@@ -161,6 +163,7 @@ function render() {
   }
   newGameButton.disabled = false;
   newGameLabel.textContent = isFinished() ? 'Play again' : 'New word';
+  document.querySelector('#hunt-reward').hidden = !HUNT || !game.guesses.includes(game.answer);
 }
 
 function pressKey(key) {
@@ -196,7 +199,7 @@ function newGame() {
   if (!game) return;
   if (!isFinished() && (game.guesses.length || game.draft) && !window.confirm('Start a new word? Your current guesses will be cleared.')) return;
   clearFlourish();
-  game = { answer: chooseWord(game.answer), guesses: [], draft: '' };
+  game = { answer: HUNT ? 'CRYPT' : chooseWord(game.answer), guesses: [], draft: '' };
   render();
   showStatus(normalStatus());
   saveGame();
@@ -218,6 +221,11 @@ newGameButton.addEventListener('click', (event) => {
 });
 buildBoard();
 buildKeyboard();
+if (HUNT) {
+  document.querySelector('.back-link').href = '../hunt/';
+  document.querySelector('#hunt-reward-text').textContent = STORY.wordle_reward;
+  document.querySelector('#hunt-word-hint').hidden = false;
+}
 
 async function start() {
   try {
@@ -227,7 +235,7 @@ async function start() {
     const entries = text.split(/\s+/).filter((word) => /^[A-Z]{5}$/.test(word));
     if (entries.length < 5000) throw new Error('Dictionary is missing or incomplete');
     allowedWords = new Set([...entries, ...SOLUTIONS]);
-    game = restoreGame() || { answer: chooseWord(), guesses: [], draft: '' };
+    game = restoreGame() || { answer: HUNT ? 'CRYPT' : chooseWord(), guesses: [], draft: '' };
     render();
     showStatus(normalStatus());
     saveGame();

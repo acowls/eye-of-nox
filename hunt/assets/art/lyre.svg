@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2ad7a"/><stop offset=".48" stop-color="#8a5e67"/><stop offset="1" stop-color="#5b3b5f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3dfae"/><stop offset="1" stop-color="#ae805a"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="#b489c3" stroke-width="3" opacity=".65">
+    <path d="M80 440C19 315 82 159 203 115"/><path d="M516 435c64-116 13-265-112-319"/>
+    <path d="M102 486C53 554 68 653 146 706"/><path d="M497 476c57 72 38 174-42 224"/>
+  </g>
+  <g fill="#e8cda8"><path d="m90 216 8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path d="m514 240 6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><circle cx="106" cy="382" r="5"/><circle cx="486" cy="374" r="5"/><circle cx="150" cy="115" r="4"/><circle cx="457" cy="129" r="4"/></g>
+  <g stroke="#38273e" stroke-linejoin="round">
+    <path d="M200 657C106 593 74 484 91 353l18-174c4-49 34-83 78-87 18-2 33 4 42 17-37-3-57 21-61 56l-18 187c-12 124 15 194 90 245Z" fill="url(#wood)" stroke-width="8"/>
+    <path d="M400 657c94-64 126-173 109-304l-18-174c-4-49-34-83-78-87-18-2-33 4-42 17 37-3 57 21 61 56l18 187c12 124-15 194-90 245Z" fill="url(#wood)" stroke-width="8"/>
+    <path d="M145 188q155-31 310 0l-4 43q-151-28-302 0Z" fill="url(#gold)" stroke-width="7"/>
+    <path d="M176 582q124 30 248 0l-13 91q-21 69-111 77-90-8-111-77Z" fill="url(#wood)" stroke-width="9"/>
+    <path d="M199 604q101 25 202 0l-11 61q-19 42-90 49-71-7-90-49Z" fill="#b28a9d" stroke-width="5"/>
+  </g>
+  <g stroke="#f9e8bc" stroke-width="4" stroke-linecap="round" opacity=".95">
+    <path d="M206 222 236 621"/><path d="M244 217 263 629"/><path d="M282 214 289 633"/><path d="M319 214 311 633"/><path d="M357 217 337 629"/><path d="M394 222 364 621"/>
+  </g>
+  <g fill="#f0d59e" stroke="#4f364d" stroke-width="3">
+    <circle cx="205" cy="204" r="9"/><circle cx="244" cy="200" r="9"/><circle cx="282" cy="198" r="9"/><circle cx="319" cy="198" r="9"/><circle cx="357" cy="200" r="9"/><circle cx="395" cy="204" r="9"/>
+    <path d="m300 626 13 20-13 20-13-20z"/>
+  </g>
+  <g fill="none" stroke="#e7caa0" stroke-width="3" opacity=".8"><path d="M121 185c-12 114-22 214-6 291"/><path d="M479 185c12 114 22 214 6 291"/><path d="M203 674q97 31 194 0"/></g>
+</svg>

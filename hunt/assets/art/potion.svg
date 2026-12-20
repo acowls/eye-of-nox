@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs><linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d2a4dd"/><stop offset="1" stop-color="#714892"/></linearGradient><clipPath id="bottle"><path d="M225 146h150v107c0 32 24 62 55 100 63 78 90 161 77 231-15 81-91 117-207 117S108 665 93 584c-13-70 14-153 77-231 31-38 55-68 55-100Z"/></clipPath></defs>
+  <path d="M225 146h150v107c0 32 24 62 55 100 63 78 90 161 77 231-15 81-91 117-207 117S108 665 93 584c-13-70 14-153 77-231 31-38 55-68 55-100Z" fill="#3b2b46" stroke="#e3c8e0" stroke-width="10"/>
+  <path d="M75 468c80-36 134 13 203-4 61-16 109 25 168 0 35-15 63-9 90-6v260H75Z" fill="url(#liquid)" clip-path="url(#bottle)"/>
+  <path d="M208 101h184v56H208z" fill="#8e7193" stroke="#ead1e3" stroke-width="8"/><path d="M240 68h120v35H240z" fill="#c5a8ab" stroke="#ead1e3" stroke-width="6"/>
+  <g fill="#f5e3f0" opacity=".9"><circle cx="218" cy="582" r="14"/><circle cx="275" cy="521" r="10"/><circle cx="355" cy="592" r="18"/><circle cx="402" cy="520" r="12"/></g>
+  <path d="M162 479c-24 63-24 115 8 153" fill="none" stroke="#f3d8ee" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+  <path d="m301 280 12 33 33 12-33 12-12 33-12-33-33-12 33-12z" fill="#ead4e4" opacity=".8"/>
+</svg>

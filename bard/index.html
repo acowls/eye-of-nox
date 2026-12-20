@@ -8,7 +8,8 @@
   <title>The Bard’s Enchanted Strings · The Eye of Nox</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="../hunt/game.css?v=1">
+  <script type="module" src="./app.mjs?v=3"></script>
 </head>
 <body>
   <main class="game-shell">
@@ -28,10 +29,11 @@
     <section class="verse-card" aria-labelledby="verse-title">
       <p class="eyebrow"><span aria-hidden="true">✦</span> THE BARD’S VERSE</p>
       <h2 id="verse-title">A song for the gate</h2>
-      <p class="verse">“Six strings guard the ancient gate.<br>
+      <p id="verse-text" class="verse">“Six strings guard the ancient gate.<br>
         Three notes shall determine your fate.<br>
         From deepest thunder to the brightest flame,<br>
         Play the correct notes to reveal my name.”</p>
+      <div id="hunt-recording" class="hunt-recording" hidden><p>Listen again to the bard:</p><audio controls preload="metadata" src="../hunt/assets/audio/six-strings-guard.mp3">Your browser cannot play this recording.</audio></div>
       <details class="hint"><summary>Need a hint?</summary><p>“Every Great Bard remembers the beginning.”</p></details>
     </section>
 
@@ -75,6 +77,7 @@
       <h2 id="reward-title" tabindex="-1">A message appears</h2>
       <p id="reward-text" class="reward-text"></p>
       <p id="placeholder-note" class="placeholder-note" hidden>Placeholder — the real clue can be added later.</p>
+      <a class="hunt-return" href="../hunt/" hidden>Return to the rune scanner</a>
       <button id="play-again" class="secondary-button" type="button">Play again</button>
     </section>
     <p class="footer-note">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>

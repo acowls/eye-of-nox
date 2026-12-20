@@ -2,6 +2,10 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## Isla’s complete birthday hunt
+
+See the **[organiser’s guide](hunt/ORGANISER.md)** for the full trail, six labelled rune sheets, the single dartboard QR, audio inbox, future voice scripts and solution hints. The complete eight-page [print pack](hunt/print/hunt-pack-a4.pdf) is A4 at 100% scale. The new scanner is at `/hunt/` once these files are published; the original standalone experiences remain separate. Test on the intended iPhone and printed paper before the hunt.
+
 ## The Arcane Lock
 
 The [gem-order puzzle](https://acowls.github.io/eye-of-nox/lock/) gives Nox six attempts to discover a randomly selected order of four distinct gems. Each gem is used once. After a guess, the seal reports how many gems are in the correct position and how many belong elsewhere; because all four gems are always used, those counts add up to four. The current puzzle is saved on the device when browser storage is available. **Start a new lock** chooses a different order.
@@ -107,4 +111,4 @@ The supplied targets were compiled with MindAR 1.2.5. Their feature distribution
 - MindAR starts only after the player taps. It hides its target entity on tracking loss. The app guards against clicks while the target is lost, provides a larger tap area and offers an accessible button. Exit or a reload stops camera tracks.
 - MindAR reports a generic camera failure rather than a reliable permission-denied reason. The error message therefore covers both denied access and an unavailable/in-use camera. Other errors cover insecure origins, unavailable browser APIs, library/target loading, and startup failure.
 - On-screen overlays use safe-area spacing for iPhone. Reduced-motion preferences disable the crystal animation.
-- `plan.md` is the original project brief. More targets and the wider hunt are deliberately out of scope.
+- `plan.md` is the original prototype brief; the birthday hunt is documented separately in `hunt/ORGANISER.md`.

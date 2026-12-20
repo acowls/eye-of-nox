@@ -1,0 +1,4 @@
+.hunt-next { width: fit-content; text-align: center; text-decoration: none; line-height: 44px; }
+.camera-footer { pointer-events: none; }
+.camera-footer button, .camera-footer a { pointer-events: auto; }
+@media (max-height: 700px) { .camera-footer { padding-top: 15px; } .status-card { min-height: 54px; padding: 10px; } }
