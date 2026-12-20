@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17101f">
+  <meta name="description" content="Play a melody to awaken three enchanted runes.">
+  <title>The Bard’s Enchanted Strings · The Eye of Nox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="masthead">
+      <a class="back-link" href="../"><span aria-hidden="true">←</span> THE EYE OF NOX</a>
+      <span class="masthead-star" aria-hidden="true">✦</span>
+      <span class="chapter">A MUSICAL PUZZLE</span>
+    </header>
+
+    <section class="introduction" aria-labelledby="game-title">
+      <div class="sigil" aria-hidden="true">♫</div>
+      <p class="eyebrow">A MELODY OF OLD MAGIC</p>
+      <h1 id="game-title">The Bard’s <i>Enchanted Strings</i></h1>
+      <p class="subtitle">Three notes can break an ancient seal.</p>
+    </section>
+
+    <section class="verse-card" aria-labelledby="verse-title">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> THE BARD’S VERSE</p>
+      <h2 id="verse-title">A song for the gate</h2>
+      <p class="verse">“Six strings guard the ancient gate.<br>
+        Three notes shall determine your fate.<br>
+        From deepest thunder to the brightest flame,<br>
+        Play the correct notes to reveal my name.”</p>
+      <details class="hint"><summary>Need a hint?</summary><p>“Every Great Bard remembers the beginning.”</p></details>
+    </section>
+
+    <section class="rune-section" aria-labelledby="rune-title">
+      <div class="section-heading"><div><p class="eyebrow">THE ANCIENT SEAL</p><h2 id="rune-title">Awaken the runes</h2></div><span aria-hidden="true">✧</span></div>
+      <p class="instructions">Play one note at a time. Let it ring until a rune lights, then damp the string before the next note. A wrong note resets the runes.</p>
+      <ol class="rune-board" aria-label="Three magical runes">
+        <li class="rune" aria-label="Rune 1, unlit"><span class="rune-number" aria-hidden="true">I</span><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3v26M8 10l8 6 8-6M9 23l7-7 7 7"/></svg></li>
+        <li class="rune" aria-label="Rune 2, unlit"><span class="rune-number" aria-hidden="true">II</span><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3 7 16l9 13 9-13ZM7 16h18M16 3v26"/></svg></li>
+        <li class="rune" aria-label="Rune 3, unlit"><span class="rune-number" aria-hidden="true">III</span><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3v26M7 8l9 8 9-8M7 24l9-8 9 8M7 8v16M25 8v16"/></svg></li>
+      </ol>
+      <div class="rune-footer"><span id="progress-text">0 of 3 runes glowing</span><button id="reset-runes" type="button" disabled>Reset runes</button></div>
+    </section>
+
+    <section class="listening-card" aria-labelledby="listen-title">
+      <div class="section-heading"><div><p class="eyebrow">THE LISTENING STONE</p><h2 id="listen-title">Play your instrument</h2></div><span aria-hidden="true">♫</span></div>
+      <p class="instructions">Use an acoustic guitar or an amplified instrument in a quiet room. Chords are not supported.</p>
+      <fieldset class="range-options">
+        <legend>Listening range</legend>
+        <label><input type="radio" name="range" value="focused" checked><span><strong>Focused</strong><small>150–350 Hz</small></span></label>
+        <label><input type="radio" name="range" value="wide"><span><strong>Wide guitar</strong><small>75–1,350 Hz · experimental</small></span></label>
+      </fieldset>
+      <p id="range-help" class="range-help">Focused mode listens in the middle register. Switch to Wide for lower or higher guitar notes.</p>
+
+      <div id="tuner" class="tuner" role="group" aria-label="Live tuning indicator, not listening">
+        <div class="tuner-heading"><span>LIVE TUNING</span><span id="tuner-state">MICROPHONE OFF</span></div>
+        <div class="note-display"><span id="detected-note" class="detected-note">—</span><span id="note-detail">Start listening to see a note.</span></div>
+        <div class="tuning-meter" aria-hidden="true"><span class="meter-center"></span><span id="needle" class="needle" hidden></span></div>
+        <div class="meter-labels" aria-hidden="true"><span>FLAT</span><span>IN TUNE</span><span>SHARP</span></div>
+        <p class="tuning-reference">Reference: A4 = 440 Hz</p>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Tap Start listening and allow microphone access.</p>
+      <button id="mic-control" class="primary-button" type="button"><span aria-hidden="true">✦</span> <span id="mic-label">Start listening</span></button>
+      <p class="privacy">The microphone is used only on this device. Audio is not recorded or uploaded.</p>
+    </section>
+
+    <section id="reward" class="reward" aria-labelledby="reward-title" hidden>
+      <p class="seal-broken">🔥 THE BARD’S SEAL IS BROKEN!</p>
+      <p class="eyebrow">THE MELODY REVEALS</p>
+      <h2 id="reward-title" tabindex="-1">A message appears</h2>
+      <p id="reward-text" class="reward-text"></p>
+      <p id="placeholder-note" class="placeholder-note" hidden>Placeholder — the real clue can be added later.</p>
+      <button id="play-again" class="secondary-button" type="button">Play again</button>
+    </section>
+    <p class="footer-note">No account or camera needed. <span aria-hidden="true">✦</span> Made for adventurers.</p>
+  </main>
+  <noscript><p class="no-script">This puzzle needs JavaScript and microphone access. Please enable JavaScript and reopen it in Safari.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8eff1;
+  background: #17101f;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; margin: 0; background: radial-gradient(ellipse at 50% 7%, #453048 0%, #281b30 38%, #17101f 78%); }
+button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #e7c8f1; outline-offset: 3px; }
+button:disabled { cursor: default; }
+.game-shell { width: min(100%, 510px); margin: 0 auto; padding: max(17px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)); }
+.masthead { display: flex; align-items: center; gap: 9px; min-height: 30px; color: #ad96a8; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+.back-link { color: #d9c2cf; text-decoration: none; white-space: nowrap; }
+.back-link span { margin-right: 4px; font-size: 13px; }
+.masthead-star { flex: 1; color: #a2839c; text-align: center; }
+.chapter { white-space: nowrap; }
+.introduction { margin: 10px 0 24px; text-align: center; }
+.sigil { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; border: 1px solid #a47d9e; border-radius: 50%; box-shadow: inset 0 0 0 4px #2d2035, inset 0 0 0 5px #8f6b89, 0 0 28px #bd77d032; color: #e1bfdd; font-size: 24px; line-height: 1; }
+.eyebrow { margin: 0; color: #d0a9bd; font-size: 9px; font-weight: 750; letter-spacing: .18em; line-height: 1.5; }
+h1, h2 { font-family: Baskerville, "Palatino Linotype", Georgia, serif; font-weight: 400; }
+h1 { margin: 7px 0 0; color: #fff6ec; font-size: clamp(34px, 8.5vw, 45px); letter-spacing: -.035em; line-height: 1.06; }
+h1 i { color: #d8b6d5; font-weight: 400; }
+.subtitle { margin: 10px 0 0; color: #d0b8c7; font-family: Baskerville, Georgia, serif; font-size: 17px; font-style: italic; }
+.verse-card, .listening-card { padding: 19px 20px; border: 1px solid #795f78; border-radius: 6px; background: #32233aab; }
+.verse-card h2, .section-heading h2 { margin: 5px 0 0; color: #fff4ed; font-size: 24px; }
+.verse-card .eyebrow span { margin-right: 5px; color: #e3bdd9; }
+.verse { margin: 14px 0 0; color: #eadce2; font-family: Baskerville, Georgia, serif; font-size: 17px; font-style: italic; line-height: 1.55; }
+.hint { margin-top: 14px; color: #dcc1d5; font-size: 12px; }
+.hint summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.hint p { margin: 8px 0 0; color: #ead5e2; font-family: Baskerville, Georgia, serif; font-size: 15px; font-style: italic; line-height: 1.45; }
+.rune-section { margin: 27px 0 25px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.section-heading > span { color: #cba1c5; font-size: 26px; }
+.instructions { margin: 9px 0 14px; color: #d6c4d0; font-size: 13px; line-height: 1.55; }
+.rune-board { position: relative; display: flex; justify-content: center; gap: clamp(18px, 7vw, 32px); margin: 14px 0 10px; padding: 14px 0; list-style: none; }
+.rune-board::before { content: ""; position: absolute; top: 50%; right: 3%; left: 3%; height: 58px; transform: translateY(-50%); background: repeating-linear-gradient(to bottom, #b59aac48 0 1px, transparent 1px 11px); pointer-events: none; }
+.rune { position: relative; display: grid; place-items: center; width: clamp(66px, 19vw, 78px); height: clamp(66px, 19vw, 78px); border: 1px solid #8f7189; border-radius: 50%; background: #291e31; color: #9d829b; box-shadow: inset 0 0 0 5px #291e31, inset 0 0 0 6px #6f586d; }
+.rune svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+.rune-number { position: absolute; top: 8px; color: #bca3b7; font-size: 9px; font-weight: 700; }
+.rune.lit { border-color: #f5d9ad; background: #60406a; color: #ffe5b9; box-shadow: inset 0 0 0 5px #60406a, inset 0 0 0 6px #dcb78b, 0 0 12px #d797c9a3, 0 0 30px #bc75c777; }
+.rune.lit .rune-number { color: #ffe5c4; }
+.rune.lit.just-lit { animation: rune-awaken .7s ease-out; }
+@keyframes rune-awaken { 0% { transform: scale(.88); filter: brightness(1.5); } 55% { transform: scale(1.08); filter: brightness(1.3); } 100% { transform: scale(1); filter: brightness(1); } }
+.rune-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #d4bfd0; font-size: 12px; }
+.rune-footer button { min-height: 38px; padding: 0 4px; border: 0; background: transparent; color: #e6cfdf; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.rune-footer button:disabled { opacity: .45; }
+.listening-card { margin-top: 10px; }
+.range-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+.range-options legend { margin-bottom: 8px; color: #e6d5df; font-size: 12px; font-weight: 700; }
+.range-options label { position: relative; min-width: 0; cursor: pointer; }
+.range-options input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.range-options label > span { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 55px; padding: 9px 10px; border: 1px solid #806480; border-radius: 4px; background: #3b2a41; color: #f8eaf2; }
+.range-options input:checked + span { border-color: #f2dce9; background: #e8d2df; color: #302036; }
+.range-options input:focus-visible + span { outline: 3px solid #e7c8f1; outline-offset: 3px; }
+.range-options strong { font-size: 12px; }
+.range-options small { font-size: 10px; line-height: 1.3; }
+.range-help { margin: 9px 0 0; color: #cbb7c6; font-size: 11px; line-height: 1.45; }
+.tuner { margin-top: 17px; padding: 14px; border: 1px solid #745c73; border-radius: 5px; background: #211925c7; }
+.tuner-heading { display: flex; justify-content: space-between; gap: 8px; color: #c5aabf; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+#tuner-state { color: #b79dad; text-align: right; }
+.note-display { display: flex; align-items: baseline; gap: 12px; min-height: 57px; margin-top: 7px; }
+.detected-note { min-width: 76px; color: #fff5ee; font-family: Baskerville, Georgia, serif; font-size: 42px; line-height: 1.15; }
+#note-detail { color: #dfcbd7; font-size: 12px; line-height: 1.45; }
+.tuning-meter { position: relative; height: 6px; margin: 8px 3px 0; border-radius: 10px; background: linear-gradient(90deg, #927071, #b49a73 32%, #6ba68e 50%, #b49a73 68%, #927071); }
+.meter-center { position: absolute; top: -4px; left: 50%; width: 1px; height: 14px; background: #f6e8ee; }
+.needle { position: absolute; top: -6px; left: 50%; width: 3px; height: 18px; transform: translateX(-50%); border-radius: 2px; background: #fff9f0; box-shadow: 0 0 7px #fff9f0a0; }
+.meter-labels { display: flex; justify-content: space-between; margin-top: 9px; color: #ae97a9; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+.tuning-reference { margin: 9px 0 0; color: #ae97a9; font-size: 10px; }
+.status { min-height: 38px; margin: 17px 0 5px; color: #e2d2dc; font-size: 12px; line-height: 1.5; }
+.status.is-error { color: #ffd2c6; }
+.status.is-success { color: #c6e6d4; }
+.primary-button, .secondary-button { min-height: 52px; border-radius: 5px; font-size: 12px; font-weight: 750; }
+.primary-button { width: 100%; border: 1px solid #efd8e8; background: #e8d2df; color: #302036; letter-spacing: .04em; }
+.primary-button span:first-child { margin-right: 6px; }
+.primary-button:disabled { opacity: .55; }
+.privacy, .footer-note { color: #ae9aaa; font-size: 11px; line-height: 1.5; }
+.privacy { margin: 12px 0 0; text-align: center; }
+.reward { margin-top: 20px; padding: 24px 22px; border: 1px solid #b999b5; border-radius: 6px; background: #38263ed9; text-align: center; }
+.seal-broken { margin: 0 0 15px; color: #ffd6a7; font-size: 13px; font-weight: 800; letter-spacing: .06em; line-height: 1.5; }
+.reward h2 { margin: 7px 0 0; color: #fff5ee; font-size: 28px; }
+.reward-text { margin: 17px 0 0; color: #f3e5eb; font-family: Baskerville, Georgia, serif; font-size: 20px; line-height: 1.5; }
+.placeholder-note { margin: 12px 0 0; color: #c5b0bf; font-size: 11px; line-height: 1.4; }
+.secondary-button { margin-top: 18px; padding: 0 18px; border: 1px solid #b895af; background: #443047; color: #faedf6; }
+.footer-note { margin: 22px 0 0; text-align: center; }
+.footer-note span { margin: 0 3px; color: #b891ad; }
+.no-script { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; margin: 0; padding: 30px; background: #17101f; color: #fff; text-align: center; }
+@media (max-width: 360px) { .game-shell { padding-inline: 13px; } .verse-card, .listening-card { padding-inline: 16px; } .verse { font-size: 16px; } .range-options label > span { padding-inline: 8px; } }
+@media (prefers-reduced-motion: reduce) { .rune.lit.just-lit { animation: none; } }

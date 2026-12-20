@@ -2,6 +2,16 @@
 
 A small, static, camera-based WebAR prototype for Isla. The printed rune reveals a purple crystal and a clue. Nothing needs to be installed on the iPhone, and there is no backend or Apple developer account.
 
+## The Bard’s Enchanted Strings
+
+The [musical puzzle](https://acowls.github.io/eye-of-nox/bard/) listens for a three-note melody and lights one rune for each correct note. Tap **Start listening** and allow microphone access, then play **one note at a time**, letting each ring until it is recognised and damping the string before the next. Chords are not supported. There is an optional hint on the page.
+
+The default **Focused** range is 150–350 Hz. The optional **Wide guitar** range is approximately 75–1,350 Hz, intended to cover the standard six-string guitar range; it is experimental. Notes are identified by pitch and octave, not by which string or fret was used, and the puzzle accepts the matching note names in any octave within the selected range. The tuner uses A4 = 440 Hz. Quiet surroundings, a reasonably tuned instrument and placing the phone close to it help. Overlapping notes or background music may be misread; a genuinely out-of-range note is shown on the tuner but does not advance the puzzle.
+
+For testing the configured melody on a standard-tuned guitar (spoiler), the focused range includes E3 on the D string’s second fret, open G3 and open B3. Let each note ring until its rune lights and damp it before the next.
+
+Microphone audio is analysed on the device and is not recorded or uploaded. The microphone stops when the player stops listening, completes the puzzle or leaves the page. Pitch detection uses a lightweight YIN-style estimator based on [de Cheveigné and Kawahara’s 2002 paper](https://doi.org/10.1121/1.1458024), without a runtime library. A successful seal reveals a **placeholder** until the real clue is supplied; edit `bard/clue.mjs` to replace it and set `IS_PLACEHOLDER` to `false`. When publishing a new clue, add or increment version queries on the clue import in `bard/app.mjs` and the app script in `bard/index.html`, so browsers do not keep the cached placeholder. Run the pitch and sequence tests with `node --test tests/bard.test.mjs`. Synthetic note tests are useful but do **not** establish reliability on an actual iPhone or guitar; both ranges need hands-on testing.
+
 ## The Alchemist’s Trial
 
 The [ingredient-order puzzle](https://acowls.github.io/eye-of-nox/alchemist/) uses the alchemist’s three notes to work out the order of four ingredients. The player may change the order before brewing; the game gives no correctness hints for individual selections. A correct brew bubbles and reveals a message. Reduced-motion preferences skip the animation. Progress is saved on the device when local storage is available.
